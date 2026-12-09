@@ -1,6 +1,6 @@
 # Nghiên cứu BadNets và clean fine-tuning trên GTSRB
 
-**Bản nháp đang triển khai.** Không có kết luận thực nghiệm trong tài liệu này; kết quả phải được bổ sung từ các run đã kiểm chứng.
+**Bản nháp chờ review.** Số liệu sơ bộ lấy từ log GitHub Actions; artifacts và phép chia cần được kiểm tra độc lập.
 
 ## Chương 1. Tổng quan
 
@@ -24,13 +24,13 @@ CA bằng số dự đoán đúng trên ảnh test sạch chia cho toàn bộ �
 
 ## Chương 4. Kết quả và thảo luận
 
-**Chưa có số liệu được kiểm chứng.** Sau khi hoàn thành run, chèn bảng từng seed và trung bình/độ lệch chuẩn từ `metrics.csv`, kèm run ID, commit và config. So sánh CA và ASR của clean, attack, defense; trình bày chênh lệch trước/sau defense và kiểm tra tính nhất quán của mẫu số. Nếu một run thất bại hoặc có bất thường, báo cáo riêng và không thay thế bằng giá trị giả định.
+Ba job với seed 42, 123 và 2026 đều hoàn tất. CA trung bình (độ lệch chuẩn mẫu) của clean, attack, defense lần lượt là 45,37 ± 6,29%, 47,03 ± 0,85%, 48,74 ± 0,36%; ASR lần lượt là 0,19 ± 0,04%, 90,77 ± 4,72%, 89,94 ± 1,14%. Bảng theo seed, run ID, mẫu số và liên kết log nằm trong [results-2026-12-09.md](results-2026-12-09.md).
 
-Khi diễn giải, cần xét độ mất cân bằng lớp, kích thước và chất lượng tập defense, lựa chọn checkpoint theo CA, thay đổi split giữa các seed và giới hạn số cấu hình. Tránh coi kết quả trên một mô hình/dataset là bảo đảm an toàn trước attacker thích ứng.
+Fine-tuning làm ASR trung bình giảm khoảng 0,83 điểm phần trăm, vẫn còn gần 90%; ở seed 123 ASR tăng. Vì vậy kết quả này không cho thấy backdoor được loại bỏ. CA clean chỉ 40,63–52,50%, cần thận trọng khi dùng làm baseline. Ba seed thay đổi cả split lẫn khởi tạo; kết quả chỉ mô tả một cấu hình và không suy rộng sang attacker thích ứng. Cần review độc lập artifacts, tính toàn vẹn split, phân bố lớp và nguồn clean data.
 
 ## Chương 5. Kết luận và hướng phát triển
 
-Chưa thể kết luận về hiệu quả attack hoặc defense cho đến khi các run được kiểm tra. Sau đó đối chiếu kết quả với từng câu hỏi nghiên cứu, nêu các kết quả chưa đạt và những giả định. Các hướng mở rộng gồm nhiều target, kích thước/vị trí trigger, poison rate, kiến trúc và dataset; những phần này nằm ngoài protocol tối thiểu hiện tại.
+Trong ba run, trigger đạt ASR cao và clean fine-tuning không loại bỏ được backdoor; CA baseline còn thấp. Đây là kết quả sơ bộ của cấu hình hiện tại, cần review artifacts và các giả định trước khi chốt. Các hướng mở rộng gồm nhiều target, kích thước/vị trí trigger, poison rate, kiến trúc và dataset; những phần này nằm ngoài protocol tối thiểu hiện tại.
 
 ## Tài liệu tham khảo
 
