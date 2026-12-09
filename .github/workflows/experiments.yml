@@ -1,7 +1,5 @@
 name: GTSRB experiments
 on:
-  push:
-    branches: [codex/research-protocol]
   workflow_dispatch:
 permissions:
   contents: read
