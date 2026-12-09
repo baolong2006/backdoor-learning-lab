@@ -9,6 +9,7 @@ from pathlib import Path
 
 def aggregate(paths):
     grouped = defaultdict(list)
+    per_run = []
     seen = set()
     reference = None
     for path in paths:
@@ -27,6 +28,7 @@ def aggregate(paths):
             rows = list(csv.DictReader(f))
         if {row['model'] for row in rows} != {'clean', 'attack', 'defense'} or len(rows) != 3:
             raise ValueError(f'incomplete or duplicate model rows in {path}')
+        per_run.append((run_id, metadata['config'].get('seed'), rows))
         for row in rows:
             for metric in ('ca', 'asr'):
                 value = float(row[metric])
@@ -38,6 +40,10 @@ def aggregate(paths):
         nums = [v for _, v in values]
         deviation = f'{statistics.stdev(nums):.4f}' if len(nums) > 1 else 'chưa xác định'
         lines.append(f'| {model} | {metric.upper()} | {len(nums)} | {statistics.mean(nums):.4f} | {deviation} | {", ".join(r for r, _ in values)} |')
+    lines.extend(['', '## Từng run', '', '| Run ID | Seed | Mô hình | CA | ASR |', '| --- | ---: | --- | ---: | ---: |'])
+    for run_id, seed, rows in per_run:
+        for row in rows:
+            lines.append(f"| {run_id} | {seed} | {row['model']} | {float(row['ca']):.4f} | {float(row['asr']):.4f} |")
     lines.extend(['', 'Các seed ở đây có thể sử dụng tập chia khác nhau; độ lệch chuẩn phản ánh cả thay đổi split và khởi tạo. So sánh có tính mô tả, không bảo đảm khả năng khái quát.', ''])
     return '\n'.join(lines)
 
