@@ -53,6 +53,20 @@ Các lần sau bỏ `--download`. Dữ liệu tải về `data/`; không commit 
 
 Theo phạm vi Wiki: RQ1 nghiên cứu hành vi clean/trigger (E0/E1), RQ2 khảo sát các mức poisoning (E2), RQ3 đánh giá trước/sau defense (E3). Thí nghiệm 4×4 cũ dùng 10%; [E2 mới](reports/results-e2-ratio.md) khảo sát 1%, 5%, 10% và ba seed, đang chờ review. Xem [protocol E2](docs/poisoning-ratio-e2.md), [kế hoạch](docs/research-plan.md), [đối chiếu Wiki](docs/wiki-alignment.md) và [báo cáo](reports/draft.md).
 
+## Báo cáo LaTeX
+
+Nguồn nội dung là [reports/draft.md](reports/draft.md); [reports/baocao.tex](reports/baocao.tex) là bản LaTeX tạo từ nội dung đó. Khi sửa báo cáo, dùng Pandoc tạo lại TeX; để build PDF cần XeLaTeX, font Noto Serif, gói TikZ và `rsvg-convert`:
+
+```bash
+python -m scripts.build_report_latex
+cd reports
+rsvg-convert --format=pdf --output=ca-asr-4x4.pdf ca-asr-4x4.svg
+xelatex -interaction=nonstopmode -halt-on-error baocao.tex
+xelatex -interaction=nonstopmode -halt-on-error baocao.tex
+```
+
+Chạy hai lần XeLaTeX để cập nhật mục lục và danh mục hình. [Workflow build LaTeX](.github/workflows/latex-report.yml) lưu PDF trong artifact; báo cáo vẫn cần review chéo và đối chiếu yêu cầu trình bày của giảng viên.
+
 ## Phương pháp
 
 Các frame cùng class/track được chia cùng tập. Tập train chính thức chia theo track thành train, validation và defense riêng; tỷ lệ theo số track xấp xỉ 70/20/10, không đảm bảo đúng tỷ lệ ảnh. Chỉ train poisoning được đổi nhãn, đối tượng chọn từ ảnh non-target. Poison fraction có mẫu số là toàn bộ train; số lượng có thể bị chặn bởi số ảnh non-target. Validation sạch chọn checkpoint theo CA; test chính thức không tham gia train/chọn checkpoint. Clean fine-tuning bắt đầu từ checkpoint tấn công và chỉ dùng tập defense sạch. CA đo trên toàn bộ test sạch; ASR đo trên test non-target được gắn patch và tính tỷ lệ dự đoán target. Không áp normalization, patch trắng 4×4 góc phải dưới. Các tỷ lệ, learning rate và epoch có trong `configs/default.json`.
