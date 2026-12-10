@@ -1,0 +1,40 @@
+name: Build LaTeX report
+on:
+  pull_request:
+    paths:
+      - reports/draft.md
+      - reports/baocao.tex
+      - reports/ca-asr-4x4.svg
+      - scripts/build_report_latex.py
+      - .github/workflows/latex-report.yml
+  push:
+    branches: [main]
+    paths:
+      - reports/baocao.tex
+      - reports/ca-asr-4x4.svg
+      - .github/workflows/latex-report.yml
+permissions:
+  contents: read
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX and image converter
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern fonts-noto-core librsvg2-bin
+      - name: Build PDF and table of contents
+        run: |
+          cd reports
+          rsvg-convert --format=pdf --output=ca-asr-4x4.pdf ca-asr-4x4.svg
+          xelatex -interaction=nonstopmode -halt-on-error baocao.tex
+          xelatex -interaction=nonstopmode -halt-on-error baocao.tex
+      - uses: actions/upload-artifact@v4
+        with:
+          name: latex-report
+          path: |
+            reports/baocao.pdf
+            reports/baocao.log
+          if-no-files-found: error

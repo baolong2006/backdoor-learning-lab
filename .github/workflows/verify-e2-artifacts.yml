@@ -1,0 +1,43 @@
+name: Verify E2 artifacts
+on:
+  push:
+    branches: [codex/align-wiki-research-scope]
+    paths:
+      - .github/workflows/verify-e2-artifacts.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==1.26.4 Pillow==11.0.0
+      - name: Download E2 artifacts
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 48582086394
+          github-token: ${{ github.token }}
+          pattern: e2-ratio-*
+          path: e2-artifacts
+      - name: Validate all runs and checkpoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p outputs/e2-verification
+          python -m scripts.validate_e2_artifacts e2-artifacts --expected-commit c9578f40a33aeeb8792aa4cbd0705e904ec75242 | tee outputs/e2-verification/verification.txt
+          mapfile -d '' dirs < <(find e2-artifacts -name metadata.json -printf '%h\0')
+          python -m scripts.e2_aggregate "${dirs[@]}" --output outputs/e2-verification/e2-summary.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e2-verification
+          path: outputs/e2-verification/
+          if-no-files-found: error

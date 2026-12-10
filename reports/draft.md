@@ -20,9 +20,9 @@ Trong bối cảnh phân loại biển báo, sự khác biệt giữa sai số t
 
 ### 1.2. Mục tiêu, câu hỏi và phạm vi
 
-Mục tiêu là xây dựng một thí nghiệm có thể tái lập trên GTSRB, so sánh một CNN sạch, một CNN bị poisoning theo BadNets và checkpoint của mô hình đó sau clean fine-tuning. Nghiên cứu đặt ba câu hỏi: (1) CA của CNN sạch là bao nhiêu? (2) poisoning ảnh hưởng CA và ASR như thế nào? (3) fine-tuning bằng dữ liệu sạch ảnh hưởng hai chỉ số ra sao? Phạm vi gồm một kiến trúc, một vị trí patch, một lớp mục tiêu và một tỷ lệ poisoning; do đó không đại diện mọi loại backdoor. Kết quả chính dưới đây dùng patch 4×4 theo BA-9 và BA-32; run 3×3 trước đó là kết quả thăm dò riêng.
+Mục tiêu là xây dựng một thí nghiệm có thể tái lập trên GTSRB, so sánh một CNN sạch, một CNN bị poisoning theo BadNets và checkpoint của mô hình đó sau clean fine-tuning. Theo Wiki, nghiên cứu đặt ba câu hỏi: RQ1 — backdoor ảnh hưởng dự đoán sạch và có trigger như thế nào? RQ2 — tỷ lệ poisoning ảnh hưởng CA/ASR ra sao? RQ3 — fine-tuning thay đổi CA/ASR như thế nào? Run lịch sử dùng tỷ lệ 10%; thí nghiệm E2 mới khảo sát ba tỷ lệ và chờ review. Phạm vi gồm một kiến trúc, một vị trí patch, một lớp mục tiêu và các tỷ lệ được khảo sát; do đó không đại diện mọi loại backdoor. Kết quả chính dưới đây dùng patch 4×4 theo BA-9 và BA-32; run 3×3 trước đó là kết quả thăm dò riêng.
 
-Câu hỏi thứ nhất cung cấp mốc để đọc các điều kiện còn lại: nếu baseline sạch yếu, kết luận về tính hữu dụng thực tế của mô hình tấn công hoặc phòng thủ cũng bị giới hạn. Câu hỏi thứ hai cần cả CA và ASR, vì một mô hình có thể duy trì một phần khả năng phân loại trong khi phản ứng mạnh với trigger. Câu hỏi thứ ba so sánh attack và defense theo cùng seed và cùng tập test, đồng thời xem xét từng seed thay vì chỉ nhìn một giá trị trung bình.
+RQ1 so sánh hành vi clean và attack trên ảnh sạch và có trigger, với baseline sạch làm đối chứng. RQ2 khảo sát thay đổi tỷ lệ poisoning trong các điều kiện được kiểm soát; E2 thăm dò ba mức và chờ review. RQ3 so sánh attack và defense theo cùng seed và cùng tập test, đồng thời xem xét từng seed thay vì chỉ nhìn một giá trị trung bình. Baseline sạch yếu giới hạn tính hữu dụng thực tế của mọi kết luận.
 
 Giới hạn thực nghiệm là phân loại ảnh tĩnh đã resize, một target cố định, một patch và một CNN nhỏ. Thí nghiệm không đo tác động trên xe thật, không chứng minh an toàn vận hành và không kiểm tra năng lực chống mọi trigger, mọi tỷ lệ poisoning hay attacker biết trước chính xác defense. Tên lớp mục tiêu là chỉ số 0 trong GTSRB; các kết luận không phụ thuộc việc diễn giải tên biển báo khi chỉ xét chỉ số lớp.
 
@@ -62,6 +62,8 @@ Clean fine-tuning, Fine-Pruning và Neural Cleanse có vai trò khác nhau trong
 | Fine-Pruning [2] | Kết hợp pruning với fine-tuning để giảm backdoor | Đối chiếu giới hạn của fine-tuning thuần |
 | GTSRB [3] | Bộ dữ liệu và benchmark 43 lớp | Nguồn mô tả bài toán và cấu trúc track |
 | Neural Cleanse [4] | Tái tạo trigger và giảm thiểu backdoor | Phương pháp phát hiện/phòng thủ liên quan, không triển khai trong thí nghiệm |
+| BackdoorBench [5] | Benchmark đánh giá nhiều attack, defense và cấu hình | Tham khảo protocol và tác động tỷ lệ poisoning; không tạo kết quả của nhóm |
+| NIST AI 100-2e2025 [6] | Phân loại và thuật ngữ adversarial ML | Mô tả giai đoạn, mục tiêu và khả năng attacker |
 
 Không gán các kết quả trong bài gốc cho thực nghiệm nhóm. Khác biệt về dữ liệu, kiến trúc, khả năng attacker và dữ liệu sạch làm các con số không thể so sánh trực tiếp nếu không có protocol tương đương.
 
@@ -197,7 +199,19 @@ ASR của attack trung bình 93,47%, trong khi đối chứng clean là 0,37%. S
 
 CA clean ở mức thấp và biến động 39,72–52,50%. Chỉ có ba seed; mỗi seed thay đổi cả phân chia và khởi tạo, dùng cùng test, nên SD không phải khoảng tin cậy trên ảnh. Một kiến trúc, target, patch và poison rate không đại diện mọi backdoor. Defense dựa trên giả định tập sạch đáng tin cậy; chọn checkpoint theo CA validation không đảm bảo ASR thấp. Dữ liệu có thể mất cân bằng lớp. Audit riêng không tìm thấy RGB trùng hoàn toàn giữa các tập, nhưng chưa loại trừ ảnh gần giống hay kiểm chứng độc lập nhãn gốc. Chênh lệch với paper [1] hoặc [2] không thể diễn giải như tái lập trực tiếp do khác dataset, mô hình và protocol. Kết quả thăm dò patch 3×3 được giữ riêng tại [báo cáo cũ](results-2026-12-09.md).
 
-### 4.5. Những kết luận không thể rút ra
+### 4.5. RQ2 — Ảnh hưởng của tỷ lệ poisoning
+
+Run E2 mới dùng cùng commit và ba seed tại các mức 1%, 5%, 10%; không trộn với run 4×4 10% lịch sử hoặc run 3×3. CA và ASR trung bình (± SD mẫu, đơn vị %) như sau:
+
+| Tỷ lệ | CA attack | ASR attack | CA defense | ASR defense |
+| ---: | ---: | ---: | ---: | ---: |
+| 1% | 43,75 ± 4,53 | 26,21 ± 29,17 | 44,02 ± 5,84 | 21,29 ± 23,86 |
+| 5% | 46,25 ± 3,50 | 87,20 ± 2,99 | 46,76 ± 2,37 | 85,44 ± 2,08 |
+| 10% | 47,19 ± 1,56 | 93,17 ± 2,88 | 47,50 ± 0,45 | 90,41 ± 1,36 |
+
+Trong ba mức đã thử, ASR attack trung bình tăng theo tỷ lệ; riêng mức 1% biến thiên lớn giữa các seed (6,73–59,74%). Các con số là quan sát thăm dò, không chứng minh quan hệ tổng quát. Kết quả clean có khác biệt ở một số run cùng seed/split, chưa xác định nguyên nhân; tập test đã dùng trong nghiên cứu trước nên đây không phải đánh giá cuối độc lập. Xem [bảng từng run, artifacts và giới hạn](results-e2-ratio.md); cần review chéo trước nghiệm thu.
+
+### 4.6. Những kết luận không thể rút ra
 
 Thứ nhất, ASR cao sau defense cho thấy trigger cụ thể vẫn hiệu quả với phần lớn ảnh non-target trong tập test của run; nó không cung cấp xác suất thất bại của hệ thống ngoài thực tế. Thứ hai, tỷ lệ trung bình của ba seed không cho phép khẳng định chênh lệch có ý nghĩa thống kê; báo cáo chưa thực hiện kiểm định giả thuyết hay khoảng tin cậy. Thứ ba, kiểm tra không có ảnh RGB trùng hoàn toàn không loại trừ ảnh gần giống, cùng nguồn cảnh, lỗi nhãn hay sai sót khác trong dữ liệu.
 
@@ -208,7 +222,7 @@ Thứ tư, validation được dùng để chọn checkpoint theo CA, không dù
 ### 5.1. Kết luận theo câu hỏi nghiên cứu
 
 
-Với cấu hình và ba seed đã đo, tấn công đạt ASR cao và clean fine-tuning không loại bỏ backdoor; CA clean thấp giới hạn khả năng áp dụng. Cụ thể, CA clean trung bình 45,43%; poisoning đưa ASR trung bình lên 93,47%; fine-tuning làm ASR trung bình còn 91,45%, trong đó seed 123 tăng. Các quan sát này chỉ áp dụng cho thiết lập được mô tả. Các kết quả cần được nhóm review chéo trước khi chốt.
+RQ1 và RQ3: với cấu hình và ba seed đã đo, tấn công đạt ASR cao và clean fine-tuning không loại bỏ backdoor; CA clean thấp giới hạn khả năng áp dụng. RQ2: trong E2 thăm dò, ASR attack trung bình tăng từ 26,21% lên 87,20% và 93,17% tại 1%, 5% và 10%; ba seed và test đã dùng trước giới hạn kết luận. Cụ thể, CA clean trung bình 45,43%; poisoning đưa ASR trung bình lên 93,47%; fine-tuning làm ASR trung bình còn 91,45%, trong đó seed 123 tăng. Các quan sát này chỉ áp dụng cho thiết lập được mô tả. Các kết quả cần được nhóm review chéo trước khi chốt.
 
 ### 5.2. Hướng phát triển
 Có thể tiếp tục khảo sát nhiều seed, target, patch và kiến trúc, rồi mở rộng Tiny ImageNet nếu đủ tài nguyên. Mọi thay đổi phải được chọn trên train/validation và đánh giá độc lập; early stopping theo patience chưa được thực thi trong các run này.
@@ -232,3 +246,7 @@ Những mục này là đề xuất cho công việc tiếp theo, chưa phải k
 [3] J. Stallkamp, M. Schlipsing, J. Salmen, C. Igel, *The German Traffic Sign Recognition Benchmark: A Multi-Class Classification Competition*, IJCNN 2011. https://www.ini.rub.de/upload/file/1470692848_f03494010c16c36bab9e/StallkampEtAl_GTSRB_IJCNN2011.pdf
 
 [4] B. Wang, Y. Yao, S. Shan, H. Li, B. Viswanath, H. Zheng, B. Y. Zhao, *Neural Cleanse: Identifying and Mitigating Backdoor Attacks in Neural Networks*, IEEE Symposium on Security and Privacy, 2019. https://doi.org/10.1109/SP.2019.00031
+
+[5] B. Wu, H. Chen, M. Zhang, Z. Zhu, S. Wei, D. Yuan, C. Shen, *BackdoorBench: A Comprehensive Benchmark of Backdoor Learning*, NeurIPS Datasets and Benchmarks, 2022. https://doi.org/10.52202/068431-0766
+
+[6] A. Vassilev, A. Oprea, A. Fordyce, H. Anderson, X. Davies, M. Hamin, *Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations*, NIST AI 100-2e2025, 2025. https://doi.org/10.6028/NIST.AI.100-2e2025

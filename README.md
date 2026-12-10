@@ -1,6 +1,6 @@
 # Backdoor Learning Lab
 
-Nghiên cứu trên GTSRB (43 lớp): CNN sạch, BadNets dirty-label all-to-one và clean fine-tuning. Đây là pipeline nghiên cứu; cấu hình là bản đề xuất và chưa có kết quả thực nghiệm được xác nhận.
+Nghiên cứu trên GTSRB (43 lớp): CNN sạch, BadNets dirty-label all-to-one và clean fine-tuning. Ba seed 4×4 đã chạy và có số liệu cần review chéo. E2/RQ2 đã có chín run thăm dò ở ba tỷ lệ; kết quả cần review chéo và không phải đánh giá độc lập.
 
 ## Thiết lập
 
@@ -48,6 +48,24 @@ Trên Windows PowerShell:
 ```
 
 Các lần sau bỏ `--download`. Dữ liệu tải về `data/`; không commit dữ liệu hay checkpoint. Để lặp lại với seed khác, dùng `--seed 123` (các seed phải được xác định trước). Kết quả nằm tại `outputs/<run_id>/`: cấu hình, split, chỉ số poison, lịch sử, ba checkpoint và `metrics.csv`. Lưu commit, phiên bản, thiết bị và seed trong metadata. Không tải dữ liệu từ nguồn không tin cậy.
+
+## Câu hỏi nghiên cứu và trạng thái
+
+Theo phạm vi Wiki: RQ1 nghiên cứu hành vi clean/trigger (E0/E1), RQ2 khảo sát các mức poisoning (E2), RQ3 đánh giá trước/sau defense (E3). Thí nghiệm 4×4 cũ dùng 10%; [E2 mới](reports/results-e2-ratio.md) khảo sát 1%, 5%, 10% và ba seed, đang chờ review. Xem [protocol E2](docs/poisoning-ratio-e2.md), [kế hoạch](docs/research-plan.md), [đối chiếu Wiki](docs/wiki-alignment.md) và [báo cáo](reports/draft.md).
+
+## Báo cáo LaTeX
+
+Nguồn nội dung là [reports/draft.md](reports/draft.md); [reports/baocao.tex](reports/baocao.tex) là bản LaTeX tạo từ nội dung đó. Khi sửa báo cáo, dùng Pandoc tạo lại TeX; để build PDF cần XeLaTeX, font Noto Serif, gói TikZ và `rsvg-convert`:
+
+```bash
+python -m scripts.build_report_latex
+cd reports
+rsvg-convert --format=pdf --output=ca-asr-4x4.pdf ca-asr-4x4.svg
+xelatex -interaction=nonstopmode -halt-on-error baocao.tex
+xelatex -interaction=nonstopmode -halt-on-error baocao.tex
+```
+
+Chạy hai lần XeLaTeX để cập nhật mục lục và danh mục hình. [Workflow build LaTeX](.github/workflows/latex-report.yml) lưu PDF trong artifact; báo cáo vẫn cần review chéo và đối chiếu yêu cầu trình bày của giảng viên.
 
 ## Phương pháp
 
