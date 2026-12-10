@@ -51,7 +51,7 @@ Các lần sau bỏ `--download`. Dữ liệu tải về `data/`; không commit 
 
 ## Câu hỏi nghiên cứu và trạng thái
 
-Theo phạm vi Wiki: RQ1 nghiên cứu hành vi clean/trigger (E0/E1), RQ2 khảo sát các mức poisoning (E2), RQ3 đánh giá trước/sau defense (E3). Thực nghiệm 4×4 ba seed mới dùng một tỷ lệ 10%: có bằng chứng cho E0/E1/E3, chưa trả lời RQ2. Xem [protocol E2](docs/poisoning-ratio-e2.md), [kế hoạch](docs/research-plan.md) và [báo cáo](reports/draft.md).
+Theo phạm vi Wiki: RQ1 nghiên cứu hành vi clean/trigger (E0/E1), RQ2 khảo sát các mức poisoning (E2), RQ3 đánh giá trước/sau defense (E3). Thực nghiệm 4×4 ba seed mới dùng một tỷ lệ 10%: có bằng chứng cho E0/E1/E3, chưa trả lời RQ2. Xem [protocol E2](docs/poisoning-ratio-e2.md), [kế hoạch](docs/research-plan.md), [đối chiếu Wiki](docs/wiki-alignment.md) và [báo cáo](reports/draft.md).
 
 ## Phương pháp
 
