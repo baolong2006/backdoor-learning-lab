@@ -17,3 +17,30 @@
 | Targeted ASR | Tỷ lệ ảnh non-target gắn trigger bị phân loại thành lớp mục tiêu. |
 
 Luồng dự kiến: train sạch → chọn một phần ảnh non-target → thêm trigger và đổi nhãn → huấn luyện CNN → checkpoint backdoor. Validation giữ sạch để chọn checkpoint; test độc lập dùng đánh giá CA sạch và ASR có trigger. Defense dùng tập sạch tin cậy riêng để fine-tune checkpoint, rồi đánh giá lại trên cùng test.
+
+## Luồng dữ liệu và checkpoint
+
+```mermaid
+flowchart TD
+  A[Train chính thức] --> B[Chia theo lớp và track]
+  B --> C[Train]
+  B --> D[Validation sạch]
+  B --> E[Defense sạch]
+  C --> F[Chọn ảnh non-target]
+  F --> G[Gắn trigger và đổi nhãn]
+  G --> H[Huấn luyện CNN backdoor]
+  D --> I[Chọn checkpoint theo CA]
+  H --> I
+  I --> J[Checkpoint backdoor]
+  J --> K[Fine-tuning]
+  E --> K
+  K --> L[Checkpoint defense]
+  T[Test chính thức] --> M[CA trên ảnh sạch]
+  T --> N[ASR trên ảnh non-target có trigger]
+  J --> M
+  J --> N
+  L --> M
+  L --> N
+```
+
+Train, validation và defense không giao nhau theo chỉ số và track. Validation chỉ để chọn checkpoint; test chính thức không được dùng để huấn luyện, fine-tune hoặc chọn checkpoint. ASR có mẫu số là số ảnh test non-target. Clean-label giữ nhãn gốc; dirty-label đổi nhãn mục tiêu. Tập defense được giả định là sạch và đáng tin cậy; cần xác minh nguồn trước khi áp dụng ngoài thí nghiệm.
