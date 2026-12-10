@@ -71,6 +71,23 @@ class ExperimentTests(unittest.TestCase):
         self.assertEqual(accuracy(model, loader, 'cpu', target=0), {'value': 1.0, 'numerator': 3, 'denominator': 3})
         self.assertEqual(accuracy(model, loader, 'cpu')['value'], 0)
 
+    def test_accuracy_empty_loader_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'empty evaluation set'):
+            accuracy(ConstantModel(), [], 'cpu', target=0)
+
+    def test_triggered_test_preserves_original_label(self):
+        cfg = {'patch_size': 4, 'target': 7}
+        dataset = Images(FakeData(), [1], cfg, mode='triggered')
+        image, label = dataset[0]
+        self.assertEqual(label, 1)
+        self.assertEqual(float(image.sum()), 48)
+
+    def test_asr_accumulates_across_batches(self):
+        loader = [(torch.zeros(2, 3, 32, 32), torch.tensor([1, 2])),
+                  (torch.zeros(1, 3, 32, 32), torch.tensor([3]))]
+        self.assertEqual(accuracy(ConstantModel(), loader, 'cpu', target=1),
+                         {'value': 0.0, 'numerator': 0, 'denominator': 3})
+
     def test_cnn_shape(self):
         self.assertEqual(tuple(CNN()(torch.zeros(2, 3, 32, 32)).shape), (2, 43))
 
