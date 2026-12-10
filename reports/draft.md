@@ -49,7 +49,7 @@ Chênh lệch ASR sau trừ trước fine-tuning theo từng seed 42, 123, 2026 
 
 ## Chương 5. Kết luận và hướng phát triển
 
-Trong ba run, trigger đạt ASR cao và clean fine-tuning không loại bỏ được backdoor; CA baseline còn thấp. Đây là kết quả sơ bộ của cấu hình hiện tại, cần review artifacts và các giả định trước khi chốt. Các hướng mở rộng gồm nhiều target, kích thước/vị trí trigger, poison rate, kiến trúc và dataset; những phần này nằm ngoài protocol tối thiểu hiện tại.
+Trong ba run, trigger đạt ASR cao và clean fine-tuning không loại bỏ được backdoor; CA baseline còn thấp. Đây là kết quả sơ bộ của cấu hình 3×3 lịch sử; cần đối chiếu kết quả 4×4 và review artifacts cùng các giả định trước khi chốt. Các hướng mở rộng gồm nhiều target, kích thước/vị trí trigger, poison rate, kiến trúc và dataset; những phần này nằm ngoài protocol tối thiểu hiện tại.
 
 ## Tài liệu tham khảo
 
