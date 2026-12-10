@@ -1,0 +1,23 @@
+name: Poison protocol tests
+on:
+  push:
+    branches: [codex/ba32-ba33-tests]
+  pull_request:
+    paths:
+      - src/experiment.py
+      - tests/test_poison_protocol.py
+      - .github/workflows/poison-protocol.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy==1.26.4 Pillow==11.0.0
+      - run: python -m unittest discover -s tests -v
