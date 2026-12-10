@@ -1,6 +1,6 @@
 # Kế hoạch nghiên cứu: BadNets trên GTSRB
 
-Trạng thái: kế hoạch đang thực hiện; ba run 4×4 ở tỷ lệ 10% đã có kết quả, đang chờ review. E2 cần nhiều tỷ lệ và chưa có đủ bằng chứng.
+Trạng thái: kế hoạch đang thực hiện; ba run 4×4 ở tỷ lệ 10% đã có kết quả, đang chờ review. E2 thăm dò ba tỷ lệ và ba seed đã chạy, có kết quả đang chờ review.
 
 ## Câu hỏi nghiên cứu
 
@@ -29,5 +29,5 @@ Patch và target chỉ đại diện một cấu hình tấn công; fine-tuning 
 ## Trạng thái theo Wiki
 
 - E0/E1/E3: [run 4×4](https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48490946030), ba seed, tỷ lệ 10%; [kết quả](../reports/results-4x4-2026-12-10.md) chờ review.
-- E2/RQ2: chưa có nhiều mức poisoning tương thích để so sánh; xem [kế hoạch E2](poisoning-ratio-e2.md). Không giả định xu hướng.
+- E2/RQ2: [run 48582086394](https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48582086394) với 1%, 5%, 10% và ba seed; [kết quả thăm dò](../reports/results-e2-ratio.md) chờ review. Không khái quát vượt thiết lập.
 - Early stopping theo patience chưa được thực hiện trong run trên; checkpoint được chọn theo CA validation sau khi chạy đủ epoch.
