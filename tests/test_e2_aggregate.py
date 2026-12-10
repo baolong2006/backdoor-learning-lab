@@ -46,6 +46,35 @@ class E2AggregateTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'incompatible split'):
                 summarize([a, wrong_split])
 
+    def test_rejects_invalid_metrics_poison_and_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            a = self.make_run(root, 'a', 0, 42)
+            b = self.make_run(root, 'b', .5, 42)
+            with (b / 'metrics.csv').open(newline='') as handle:
+                rows = list(csv.DictReader(handle))
+            rows[0]['asr_success'] = '2'
+            with (b / 'metrics.csv').open('w', newline='') as handle:
+                writer = csv.DictWriter(handle, fieldnames=rows[0].keys())
+                writer.writeheader()
+                writer.writerows(rows)
+            with self.assertRaisesRegex(ValueError, 'inconsistent asr'):
+                summarize([a, b])
+            c = self.make_run(root, 'c', .5, 42)
+            split_path = c / 'splits.json'
+            split = json.loads(split_path.read_text())
+            split['poison_indices'] = [2]
+            split_path.write_text(json.dumps(split))
+            with self.assertRaisesRegex(ValueError, 'invalid poison indices'):
+                summarize([a, c])
+            d = self.make_run(root, 'd', .5, 42)
+            manifest_path = d / 'dataset-manifests.json'
+            manifest = json.loads(manifest_path.read_text())
+            manifest['test']['sha256'] = 'different'
+            manifest_path.write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, 'incompatible dataset manifest'):
+                summarize([a, d])
+
 
 if __name__ == '__main__':
     unittest.main()
