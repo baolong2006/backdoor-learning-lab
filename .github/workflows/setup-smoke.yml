@@ -1,0 +1,32 @@
+name: Setup smoke
+on:
+  push:
+    branches: [codex/ba23-ba25-smoke]
+  pull_request:
+    paths:
+      - scripts/smoke_test.py
+      - requirements.txt
+      - .github/workflows/setup-smoke.yml
+permissions:
+  contents: read
+jobs:
+  setup-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Create venv, install dependencies, run synthetic batch
+        shell: bash
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          python --version
+          python -m pip --version
+          which python
+          python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==1.26.4 Pillow==11.0.0
+          python -m scripts.smoke_test
+          python -m unittest discover -s tests -v

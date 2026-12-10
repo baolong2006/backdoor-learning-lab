@@ -4,12 +4,15 @@ Nghiên cứu trên GTSRB (43 lớp): CNN sạch, BadNets dirty-label all-to-one
 
 ## Thiết lập
 
+Trên Fedora có thể cài interpreter và công cụ venv bằng `sudo dnf install python3.11 python3.11-pip` nếu gói có sẵn. Kiểm tra `python --version`, `python -m pip --version` và `which python` sau khi kích hoạt; đường dẫn Python phải trỏ vào `.venv`.
+
 Yêu cầu Python 3.11, pip và đủ dung lượng tải GTSRB. Trên CPU, cài PyTorch theo hướng dẫn chính thức nếu môi trường yêu cầu index riêng. Từ thư mục gốc repository:
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m scripts.smoke_test
 python -m unittest discover -s tests -v
 python -m src.experiment --config configs/default.json --download
 ```
