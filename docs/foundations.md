@@ -1,5 +1,7 @@
 # CNN và thuật ngữ backdoor
 
+Thực hành [BA-17: từ ảnh RGB đến kết quả phân loại 43 lớp](ba17-cnn-walkthrough.md) có sơ đồ CNN, bảng shape, ví dụ logits/softmax và lệnh chạy kiểm chứng.
+
 ## Phân loại ảnh
 
 Ảnh RGB sau xử lý có shape (N, 3, 32, 32), với N là batch size. CNN áp dụng convolution và các phép phi tuyến để trích đặc trưng, sau đó lớp phân loại tạo 43 logits cho mỗi ảnh. Logit là điểm số chưa chuẩn hóa; softmax chuyển các điểm thành phân bố tổng bằng 1. Lớp dự đoán là chỉ số logit lớn nhất; cross-entropy thường nhận logits trực tiếp.
