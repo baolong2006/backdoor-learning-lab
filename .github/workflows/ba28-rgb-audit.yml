@@ -1,0 +1,39 @@
+name: BA28 exact image audit
+on:
+  push:
+    branches: [codex/ba28-rgb-audit]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy==1.26.4 Pillow==11.0.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: four-pixel-seed-42
+          path: input/42
+          run-id: 48490946030
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: four-pixel-seed-123
+          path: input/123
+          run-id: 48490946030
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: four-pixel-seed-2026
+          path: input/2026
+          run-id: 48490946030
+          github-token: ${{ github.token }}
+      - name: Check RGB duplicates
+        run: python -m scripts.audit_exact_duplicates
