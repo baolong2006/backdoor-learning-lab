@@ -1,6 +1,6 @@
 # Experiment protocol
 
-Status: protocol for the existing single-ratio runs; measured results are recorded separately and await review. The Wiki's multi-ratio E2 remains pending. See `configs/default.json` for executable settings and `docs/research-plan.md` for research questions.
+Status: protocol for the existing single-ratio runs; measured results are recorded separately and await review. The Wiki's multi-ratio E2 has completed exploratory runs; results await review. See `configs/default.json` for executable settings and `docs/research-plan.md` for research questions.
 
 ## Data and leakage
 
@@ -26,4 +26,4 @@ The historical 2026-12-09 results used a 3×3 patch and must not be relabelled a
 
 ## E2: poisoning ratio analysis
 
-E2 is required to answer the Wiki's RQ2. The existing 4×4 runs all use 10%; seeds alone are not ratio levels. Define and record distinct levels, seeds, and compute budget before collecting further test results. See [E2 protocol](poisoning-ratio-e2.md) for controls, artifact validation and limits. Do not combine legacy 3×3 runs with the 4×4 comparison.
+E2 is required to answer the Wiki's RQ2. The historical 4×4 runs used 10%; seeds alone are not ratio levels. The new [exploratory E2 results](../reports/results-e2-ratio.md) use three pre-recorded levels and three seeds; they await review. See [E2 protocol](poisoning-ratio-e2.md) for controls, artifact validation and limits. Do not combine legacy 3×3 runs with the 4×4 comparison.
