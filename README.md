@@ -6,15 +6,45 @@ Nghiên cứu trên GTSRB (43 lớp): CNN sạch, BadNets dirty-label all-to-one
 
 Trên Fedora có thể cài interpreter và công cụ venv bằng `sudo dnf install python3.11 python3.11-pip` nếu gói có sẵn. Kiểm tra `python --version`, `python -m pip --version` và `which python` sau khi kích hoạt; đường dẫn Python phải trỏ vào `.venv`.
 
-Yêu cầu Python 3.11, pip và đủ dung lượng tải GTSRB. Trên CPU, cài PyTorch theo hướng dẫn chính thức nếu môi trường yêu cầu index riêng. Từ thư mục gốc repository:
+Yêu cầu Python 3.11 và pip. `requirements.txt` ghim phiên bản của torch, torchvision, numpy, pandas, matplotlib, PyYAML, pytest và Pillow. Ví dụ dưới dùng PyTorch CPU để kiểm chứng môi trường; bước train GTSRB cần thêm dung lượng tải dữ liệu.
+
+Từ thư mục gốc repository, trên Linux/Fedora:
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
+python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements.txt
+python -m pip check
+python -m scripts.check_environment
 python -m scripts.smoke_test
-python -m unittest discover -s tests -v
+python -m pytest -q
+```
+
+Trên Windows PowerShell, dùng trực tiếp Python của `.venv`:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m scripts.check_environment
+.\.venv\Scripts\python.exe -m scripts.smoke_test
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+`check_environment` import đủ thư viện, in phiên bản và kiểm tra NumPy/pandas, PyYAML, Matplotlib headless, chuyển ảnh thành tensor và thiết bị PyTorch. `cuda_available=false` là kết quả bình thường với bản CPU; chỉ báo GPU hoạt động khi thực sự kiểm chứng được CUDA. `smoke_test` chạy forward/backward và một bước optimizer trên batch tổng hợp, không tải GTSRB. PyYAML phục vụ công cụ nghiên cứu; lệnh train hiện đọc JSON trong `configs/default.json`.
+
+Sau khi các kiểm tra môi trường qua, trên Linux dùng môi trường đã kích hoạt:
+
+```bash
 python -m src.experiment --config configs/default.json --download
+```
+
+Trên Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.experiment --config configs/default.json --download
 ```
 
 Các lần sau bỏ `--download`. Dữ liệu tải về `data/`; không commit dữ liệu hay checkpoint. Để lặp lại với seed khác, dùng `--seed 123` (các seed phải được xác định trước). Kết quả nằm tại `outputs/<run_id>/`: cấu hình, split, chỉ số poison, lịch sử, ba checkpoint và `metrics.csv`. Lưu commit, phiên bản, thiết bị và seed trong metadata. Không tải dữ liệu từ nguồn không tin cậy.

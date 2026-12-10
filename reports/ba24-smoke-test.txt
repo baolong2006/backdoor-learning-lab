@@ -1,0 +1,1 @@
+CPU smoke: input=(4, 3, 32, 32), logits=(4, 43), loss=3.782666
