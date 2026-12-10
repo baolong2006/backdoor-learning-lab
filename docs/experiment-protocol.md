@@ -1,6 +1,6 @@
 # Experiment protocol
 
-Status: proposed and under execution; no results are asserted here. See `configs/default.json` for executable settings and `docs/research-plan.md` for research questions.
+Status: protocol for the existing single-ratio runs; measured results are recorded separately and await review. The Wiki's multi-ratio E2 remains pending. See `configs/default.json` for executable settings and `docs/research-plan.md` for research questions.
 
 ## Data and leakage
 
@@ -23,3 +23,7 @@ Run the predeclared seeds 42, 123 and 2026 using the same config. Each run saves
 Show per-run CA and ASR, mean and sample standard deviation, plus pre/post-defense differences. Use `scripts/aggregate.py` only on outputs from the same commit and configuration. Do not infer effectiveness until actual runs complete and are reviewed. A single trigger, target, architecture and data source do not establish generality; clean fine-tuning can fail against adaptive attacks. GTSRB class imbalance, limited seeds, trusted clean data availability, test overlap and possible data leakage should be discussed. No baseline should be selected on test results.
 
 The historical 2026-12-09 results used a 3×3 patch and must not be relabelled as this 4×4 experiment. Runs with the updated code save path/label manifests and audit index and track partitioning before training.
+
+## E2: poisoning ratio analysis
+
+E2 is required to answer the Wiki's RQ2. The existing 4×4 runs all use 10%; seeds alone are not ratio levels. Define and record distinct levels, seeds, and compute budget before collecting further test results. See [E2 protocol](poisoning-ratio-e2.md) for controls, artifact validation and limits. Do not combine legacy 3×3 runs with the 4×4 comparison.
