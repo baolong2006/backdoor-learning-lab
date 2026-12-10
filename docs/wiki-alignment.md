@@ -19,7 +19,7 @@ Ba seed 42, 123, 2026 của [run 4×4](https://github.com/thiendinh-org/backdoor
 
 ## Việc còn lại
 
-- Chốt trước các mức ratio và ngân sách, chạy E2 đủ seed rồi đối chiếu artifacts; không kết luận RQ2 từ một mức 10%.
+- Thiết kế thăm dò 1%, 5%, 10% và ba seed đã được ghi trước; chờ run E2, đối chiếu artifacts và nhóm review. Không kết luận RQ2 từ run cũ chỉ có mức 10%.
 - Kiểm tra checkpoint, config và log theo từng task; review chéo và chỉ chuyển Done khi đạt tiêu chí Jira.
 - Early stopping theo patience chưa có trong run 4×4. Nếu bổ sung phải chạy mới và báo cáo riêng.
 - Rà soát literature, hình thức báo cáo, phụ lục, nguồn và quy định nộp của giảng viên; không tự nhận đã đáp ứng mẫu chính thức.
