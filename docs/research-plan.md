@@ -1,12 +1,12 @@
 # Kế hoạch nghiên cứu: BadNets trên GTSRB
 
-Trạng thái: bản đề xuất để nhóm review; chưa có kết quả thực nghiệm.
+Trạng thái: kế hoạch đang thực hiện; ba run 4×4 ở tỷ lệ 10% đã có kết quả, đang chờ review. E2 cần nhiều tỷ lệ và chưa có đủ bằng chứng.
 
 ## Câu hỏi nghiên cứu
 
-1. Một CNN nhỏ có đạt độ chính xác phân loại ảnh sạch như thế nào trên GTSRB?
-2. Với cùng kiến trúc và ngân sách huấn luyện, dirty-label all-to-one poisoning ảnh hưởng thế nào đến clean accuracy (CA) và attack success rate (ASR)?
-3. Clean fine-tuning trên dữ liệu tin cậy thay đổi CA và ASR thế nào so với checkpoint backdoor trước phòng thủ?
+1. RQ1 — Backdoor ảnh hưởng thế nào đến dự đoán sạch và có trigger? E0/E1; dùng CA và ASR.
+2. RQ2 — Tỷ lệ poisoning ảnh hưởng thế nào đến CA/ASR? E2; cần ít nhất hai mức được chốt trước, cùng seed/split và điều kiện phù hợp.
+3. RQ3 — Clean fine-tuning thay đổi CA/ASR thế nào? E3; so sánh attack và defense theo cặp.
 
 ## Phạm vi
 
@@ -25,3 +25,9 @@ GTSRB 43 lớp; ảnh RGB 32×32; CNN nhỏ; trigger patch cố định; BadNets
 ## Giới hạn
 
 Patch và target chỉ đại diện một cấu hình tấn công; fine-tuning không đảm bảo loại bỏ mọi backdoor. Cần công bố kích thước tập sạch, phân bố lớp, khả năng trùng ảnh, tính ngẫu nhiên và chi phí tính toán. Sơ đồ, cấu hình và kết quả cuối phải đối chiếu với mã và log thực tế.
+
+## Trạng thái theo Wiki
+
+- E0/E1/E3: [run 4×4](https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48490946030), ba seed, tỷ lệ 10%; [kết quả](../reports/results-4x4-2026-12-10.md) chờ review.
+- E2/RQ2: chưa có nhiều mức poisoning tương thích để so sánh; xem [kế hoạch E2](poisoning-ratio-e2.md). Không giả định xu hướng.
+- Early stopping theo patience chưa được thực hiện trong run trên; checkpoint được chọn theo CA validation sau khi chạy đủ epoch.
