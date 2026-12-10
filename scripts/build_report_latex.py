@@ -49,7 +49,7 @@ def main():
             'pandoc', str(source), '-f', 'markdown+raw_tex+tex_math_dollars+autolink_bare_uris', '-t', 'latex', '-s',
             '--toc', '--toc-depth=3', '--shift-heading-level-by=-1', '--top-level-division=chapter',
             '--metadata', 'title=Nghiên cứu BadNets và clean fine-tuning trên GTSRB',
-            '-V', 'mainfont=Noto Serif', '-V', 'geometry:margin=2.5cm', '-V', 'fontsize=11pt',
+            '-V', 'mainfont=Noto Serif', '-V', 'geometry:margin=2.5cm', '-V', 'fontsize=11pt', '-V', 'papersize=a4',
             '-H', str(header), '-o', str(root / 'reports' / 'baocao.tex')
         ], check=True, cwd=root)
     output = root / 'reports' / 'baocao.tex'
@@ -57,7 +57,28 @@ def main():
     marker = '\\tableofcontents\n'
     if generated.count(marker) != 1:
         raise ValueError('expected exactly one table of contents')
-    output.write_text(generated.replace(marker, marker + '\\listoffigures\n', 1), encoding='utf8')
+    generated = generated.replace(marker, marker + '\\listoffigures\n', 1)
+    titlepage = r'''\begin{titlepage}
+\centering
+{\large ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\par}
+{\large TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN\par}
+\vspace{1cm}\rule{0.7\textwidth}{0.5pt}\par\vspace{2cm}
+{\Large\bfseries BÁO CÁO ĐỒ ÁN MÔN HỌC IE105\par}
+\vspace{1cm}
+{\LARGE\bfseries Nghiên cứu BadNets và clean fine-tuning trên GTSRB\par}
+\vfill
+\begin{flushleft}
+Giảng viên hướng dẫn: \dotfill\\[0.7cm]
+Lớp: \dotfill\\[0.7cm]
+Thành viên thực hiện: \dotfill\\[0.7cm]
+\hspace*{4cm}\dotfill
+\end{flushleft}
+\vfill
+{Thành phố Hồ Chí Minh --- \the\year\par}
+\end{titlepage}'''
+    if generated.count('\\maketitle') != 1:
+        raise ValueError('expected exactly one title page')
+    output.write_text(generated.replace('\\maketitle', titlepage, 1), encoding='utf8')
 
 
 if __name__ == '__main__':
