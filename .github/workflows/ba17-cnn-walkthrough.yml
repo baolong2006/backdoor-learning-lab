@@ -1,0 +1,41 @@
+name: BA17 CNN walkthrough
+on:
+  pull_request:
+    paths:
+      - .github/workflows/ba17-cnn-walkthrough.yml
+      - scripts/ba17_cnn_walkthrough.py
+      - src/experiment.py
+      - requirements.txt
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/ba17-cnn-walkthrough.yml
+      - scripts/ba17_cnn_walkthrough.py
+      - src/experiment.py
+      - requirements.txt
+permissions:
+  contents: read
+jobs:
+  walkthrough:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install project dependencies on CPU
+        run: |
+          python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+      - name: Trace RGB image through the CNN
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p outputs
+          python -m scripts.ba17_cnn_walkthrough | tee outputs/ba17-cnn-walkthrough.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ba17-cnn-walkthrough
+          path: outputs/ba17-cnn-walkthrough.txt
+          if-no-files-found: error

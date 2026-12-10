@@ -1,0 +1,25 @@
+BA-17: RGB -> CNN -> logits -> softmax -> class index
+Synthetic solid-color image; random weights; no accuracy claim.
+Python=3.11.9, torch=2.5.1+cpu, torchvision=0.20.1+cpu, device=cpu, seed=42
+PIL image: mode=RGB, size(width,height)=(48, 24)
+Image tensor (C,H,W): (3, 32, 32), dtype=torch.float32
+First pixel RGB [0,1]: 0.250980, 0.501961, 0.752941
+Batch (N,C,H,W): (1, 3, 32, 32)
+features[0] Conv2d: (1, 32, 32, 32)
+features[1] ReLU: (1, 32, 32, 32)
+features[2] MaxPool2d: (1, 32, 16, 16)
+features[3] Conv2d: (1, 64, 16, 16)
+features[4] ReLU: (1, 64, 16, 16)
+features[5] MaxPool2d: (1, 64, 8, 8)
+features[6] Conv2d: (1, 128, 8, 8)
+features[7] ReLU: (1, 128, 8, 8)
+features[8] AdaptiveAvgPool2d: (1, 128, 1, 1)
+Flatten: (1, 128)
+Logits (N,classes): (1, 43)
+Softmax sum per image: 1.000000
+Predicted class index (untrained): 25
+Separate three-class example (not the 43-class CNN):
+  logits: 2.000000, 1.000000, 0.100000
+  softmax: 0.659001, 0.242433, 0.098566
+  predicted index: 0
+PASS: traced layers match CNN.forward; finite logits; softmax sums to 1; argmax unchanged.
