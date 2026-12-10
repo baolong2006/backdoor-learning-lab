@@ -12,7 +12,7 @@ Mục tiêu là xây dựng một thí nghiệm có thể tái lập trên GTSRB
 
 GTSRB là bộ dữ liệu nhận dạng biển báo 43 lớp, phân bố không cân bằng [3]. Các ảnh cùng một biển trong một chuỗi gần nhau về nội dung; vì vậy phân chia theo track quan trọng khi đánh giá trên tập con trích từ train. Một CNN biến đổi tensor ảnh qua các lớp tích chập và phi tuyến, rồi tạo một logit cho mỗi lớp. Lớp dự đoán là lớp có logit lớn nhất; softmax chuyển logits thành các giá trị tổng bằng một.
 
-Poisoning thay đổi một phần dữ liệu huấn luyện nhằm tác động hành vi học được. Trong dirty-label all-to-one, ảnh không thuộc lớp mục tiêu được gắn trigger và đổi nhãn thành lớp mục tiêu. Clean-label giữ nhãn phù hợp với nội dung gốc, vì vậy cần phân biệt hai hình thức. BadNets cho thấy mô hình có thể biểu hiện tốt trên đầu vào bình thường nhưng tạo sai lệch khi có trigger [1]. Clean fine-tuning tiếp tục huấn luyện checkpoint bằng dữ liệu sạch tin cậy. Fine-Pruning [2] kết hợp cắt tỉa và fine-tuning; phương pháp của nhóm chỉ dùng bước sau và không phải toàn bộ Fine-Pruning. Các tác giả [2] cũng chỉ ra fine-tuning riêng không luôn đủ trước attacker mạnh.
+Poisoning thay đổi một phần dữ liệu huấn luyện nhằm tác động hành vi học được. Trong dirty-label all-to-one, ảnh không thuộc lớp mục tiêu được gắn trigger và đổi nhãn thành lớp mục tiêu. Clean-label giữ nhãn phù hợp với nội dung gốc, vì vậy cần phân biệt hai hình thức. BadNets cho thấy mô hình có thể biểu hiện tốt trên đầu vào bình thường nhưng tạo sai lệch khi có trigger [1]. Clean fine-tuning tiếp tục huấn luyện checkpoint bằng dữ liệu sạch tin cậy. Fine-Pruning [2] kết hợp cắt tỉa và fine-tuning; phương pháp của nhóm chỉ dùng bước sau và không phải toàn bộ Fine-Pruning. Các tác giả [2] cũng chỉ ra fine-tuning riêng không luôn đủ trước attacker mạnh. Neural Cleanse [4] là hướng phát hiện và giảm thiểu dựa trên tái tạo trigger; đây là phương pháp khác với clean fine-tuning của nghiên cứu này.
 
 ## Chương 3. Phương pháp thực nghiệm
 
@@ -22,6 +22,25 @@ GTSRB train được chia theo track trong từng lớp thành các phần train
 
 CA bằng số dự đoán đúng trên ảnh test sạch chia cho toàn bộ ảnh test. ASR bằng số ảnh test gốc non-target sau gắn trigger được dự đoán là target, chia cho toàn bộ ảnh test gốc non-target. Cả tử số và mẫu số được lưu. Ba seed 42, 123, 2026 được chọn trước; do seed thay đổi cả split và khởi tạo, biến thiên phản ánh cả hai nguồn.
 
+```mermaid
+flowchart TD
+    A["GTSRB train chính thức"] --> B["Chia theo class và track"]
+    B --> C["Train"]
+    B --> D["Validation sạch"]
+    B --> E["Defense sạch"]
+    C --> F["CNN sạch"]
+    C --> G["Gắn patch và đổi nhãn"]
+    G --> H["CNN backdoor"]
+    H --> I["Clean fine-tuning"]
+    E --> I
+    D --> J["Chọn checkpoint theo CA"]
+    F --> J
+    H --> J
+    I --> J
+    K["Test chính thức"] --> L["CA và ASR cuối"]
+    J --> L
+```
+
 ## Chương 4. Kết quả và thảo luận
 
 Ba job với seed 42, 123 và 2026 đều hoàn tất trên CPU, PyTorch 2.5.1 và Python 3.11.18. Mỗi run có 18.600 ảnh train, 5.280 validation và 2.760 defense; 1.860 ảnh train được chọn poisoning. CA đo trên 12.630 ảnh test và ASR trên 12.570 ảnh non-target. Các tập chỉ số train, validation và defense đôi một không giao nhau; điều này chưa xác minh ảnh trùng giữa các track. CA trung bình (độ lệch chuẩn mẫu) của clean, attack, defense lần lượt là 45,37 ± 6,29%, 47,03 ± 0,85%, 48,74 ± 0,36%; ASR lần lượt là 0,19 ± 0,04%, 90,77 ± 4,72%, 89,94 ± 1,14%. Bảng theo seed, run ID, mẫu số và liên kết log nằm trong [results-2026-12-09.md](results-2026-12-09.md).
@@ -30,7 +49,7 @@ Chênh lệch ASR sau trừ trước fine-tuning theo từng seed 42, 123, 2026 
 
 ## Chương 5. Kết luận và hướng phát triển
 
-Trong ba run, trigger đạt ASR cao và clean fine-tuning không loại bỏ được backdoor; CA baseline còn thấp. Đây là kết quả sơ bộ của cấu hình hiện tại, cần review artifacts và các giả định trước khi chốt. Các hướng mở rộng gồm nhiều target, kích thước/vị trí trigger, poison rate, kiến trúc và dataset; những phần này nằm ngoài protocol tối thiểu hiện tại.
+Trong ba run, trigger đạt ASR cao và clean fine-tuning không loại bỏ được backdoor; CA baseline còn thấp. Đây là kết quả sơ bộ của cấu hình 3×3 lịch sử; cần đối chiếu kết quả 4×4 và review artifacts cùng các giả định trước khi chốt. Các hướng mở rộng gồm nhiều target, kích thước/vị trí trigger, poison rate, kiến trúc và dataset; những phần này nằm ngoài protocol tối thiểu hiện tại.
 
 ## Tài liệu tham khảo
 
@@ -39,3 +58,5 @@ Trong ba run, trigger đạt ASR cao và clean fine-tuning không loại bỏ đ
 [2] K. Liu, B. Dolan-Gavitt, S. Garg, *Fine-Pruning: Defending Against Backdooring Attacks on Deep Neural Networks*, 2018. https://arxiv.org/abs/1805.12185
 
 [3] J. Stallkamp, M. Schlipsing, J. Salmen, C. Igel, *The German Traffic Sign Recognition Benchmark: A Multi-Class Classification Competition*, IJCNN 2011. https://www.ini.rub.de/upload/file/1470692848_f03494010c16c36bab9e/StallkampEtAl_GTSRB_IJCNN2011.pdf
+
+[4] B. Wang, Y. Yao, S. Shan, H. Li, B. Viswanath, H. Zheng, B. Y. Zhao, *Neural Cleanse: Identifying and Mitigating Backdoor Attacks in Neural Networks*, IEEE Symposium on Security and Privacy, 2019. https://doi.org/10.1109/SP.2019.00031
