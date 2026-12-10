@@ -9,7 +9,7 @@ Tài liệu này đối chiếu các trang Wiki nhóm cung cấp với phiên b�
 | Research Questions and Scope | RQ1–RQ3; RQ2 về poisoning ratio | [Kế hoạch](research-plan.md), [E2](poisoning-ratio-e2.md); RQ2 chưa được trả lời |
 | Research Plan | Các giai đoạn, E0–E3, bằng chứng và review | [Protocol](experiment-protocol.md), [báo cáo](../reports/draft.md); tình trạng nghiệm thu xem Jira |
 | Decision Log | Các quyết định và lý do | Run 4×4 đã dùng GTSRB, CNN nhỏ, BadNets và clean fine-tuning; đây là cấu hình thực tế chứ không tự khẳng định nhóm đã cập nhật hoặc phê duyệt Wiki |
-| Literature Overview | BadNets, Fine-Pruning, Neural Cleanse, BackdoorBench, NIST | [Related work](literature/related-work.md) và Chương 2; BackdoorBench/NIST còn cần đọc và tổng hợp có kiểm chứng |
+| Literature Overview | BadNets, Fine-Pruning, Neural Cleanse, BackdoorBench, NIST | [Related work](literature/related-work.md) và Chương 2; BackdoorBench/NIST đã thêm dẫn nguồn và phạm vi khái quát; vẫn cần review đầy đủ nội dung và trích dẫn |
 | Environment Setup | Môi trường, CPU/GPU và tái lập | [README](../README.md), `requirements.txt`; CPU đã có smoke test; không suy luận GPU đã được xác minh |
 | Report Outline | Năm chương, phần đầu, phụ lục và E0–E3 | [Báo cáo](../reports/draft.md) là nội dung đang review, chưa thay thế mẫu hình thức chính thức hoặc E2 |
 
