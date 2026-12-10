@@ -6,7 +6,7 @@
 
 Hệ thống học sâu phụ thuộc vào dữ liệu và quá trình huấn luyện. Nếu một bên không đáng tin cậy tác động vào dữ liệu hoặc mô hình, hệ thống có thể học một hành vi sai chỉ xuất hiện khi đầu vào mang dấu hiệu cụ thể. Gu và cộng sự mô tả rủi ro này trong bối cảnh chuỗi cung ứng mô hình và huấn luyện thuê ngoài [1]. Đối với nhận dạng biển báo, một dự đoán sai có điều kiện là vấn đề cần được đánh giá cẩn trọng.
 
-Mục tiêu là xây dựng một thí nghiệm có thể tái lập trên GTSRB, so sánh một CNN sạch, một CNN bị poisoning theo BadNets và checkpoint của mô hình đó sau clean fine-tuning. Nghiên cứu đặt ba câu hỏi: (1) CA của CNN sạch là bao nhiêu? (2) poisoning ảnh hưởng CA và ASR như thế nào? (3) fine-tuning bằng dữ liệu sạch ảnh hưởng hai chỉ số ra sao? Phạm vi gồm một kiến trúc, một vị trí patch, một lớp mục tiêu và một tỷ lệ poisoning; do đó không đại diện mọi loại backdoor. Lưu ý các run hiện tại dùng patch 3×3, trong khi BA-9 và BA-32 yêu cầu 4×4; đây là kết quả thăm dò, chưa đáp ứng cấu hình nghiệm thu.
+Mục tiêu là xây dựng một thí nghiệm có thể tái lập trên GTSRB, so sánh một CNN sạch, một CNN bị poisoning theo BadNets và checkpoint của mô hình đó sau clean fine-tuning. Nghiên cứu đặt ba câu hỏi: (1) CA của CNN sạch là bao nhiêu? (2) poisoning ảnh hưởng CA và ASR như thế nào? (3) fine-tuning bằng dữ liệu sạch ảnh hưởng hai chỉ số ra sao? Phạm vi gồm một kiến trúc, một vị trí patch, một lớp mục tiêu và một tỷ lệ poisoning; do đó không đại diện mọi loại backdoor. Kết quả chính dưới đây dùng patch 4×4 theo BA-9 và BA-32; run 3×3 trước đó là kết quả thăm dò riêng.
 
 ## Chương 2. Cơ sở lý thuyết
 
@@ -43,13 +43,37 @@ flowchart TD
 
 ## Chương 4. Kết quả và thảo luận
 
-Ba job với seed 42, 123 và 2026 đều hoàn tất trên CPU, PyTorch 2.5.1 và Python 3.11.18. Mỗi run có 18.600 ảnh train, 5.280 validation và 2.760 defense; 1.860 ảnh train được chọn poisoning. CA đo trên 12.630 ảnh test và ASR trên 12.570 ảnh non-target. Các tập chỉ số train, validation và defense đôi một không giao nhau; điều này chưa xác minh ảnh trùng giữa các track. CA trung bình (độ lệch chuẩn mẫu) của clean, attack, defense lần lượt là 45,37 ± 6,29%, 47,03 ± 0,85%, 48,74 ± 0,36%; ASR lần lượt là 0,19 ± 0,04%, 90,77 ± 4,72%, 89,94 ± 1,14%. Bảng theo seed, run ID, mẫu số và liên kết log nằm trong [results-2026-12-09.md](results-2026-12-09.md).
+Ba run 4×4 thực hiện trên CPU với Python 3.11.18 và PyTorch 2.5.1, seed 42, 123, 2026; commit thực nghiệm `07e22b2015b84e7c1f17ca7aebe4e9eb6e0bdce0`. Mỗi run có 18.600 ảnh train, 5.280 validation, 2.760 defense và 1.860 mẫu poison. CA tính trên 12.630 ảnh test sạch; ASR tính trên 12.570 ảnh test gốc non-target. Bảng dữ liệu gốc được tổng hợp từ artifacts tại [Actions run 48490946030](https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48490946030) và lưu trong [CSV](ba44-4x4-metrics.csv). Mã mô hình tương ứng là `<run_id>/<model>.pt`.
 
-Chênh lệch ASR sau trừ trước fine-tuning theo từng seed 42, 123, 2026 lần lượt là -1,30, +5,25 và -6,44 điểm phần trăm (giá trị làm tròn). Trung bình ASR giảm khoảng 0,83 điểm phần trăm và vẫn gần 90%. CA sau fine-tuning tăng trung bình 1,70 điểm phần trăm so với attack; đây là so sánh mô tả của ba cặp run, không phải bằng chứng nhân quả khái quát. Vì vậy kết quả này không cho thấy backdoor được loại bỏ. CA clean chỉ 40,63–52,50%, cần thận trọng khi dùng làm baseline. Ba seed thay đổi cả split lẫn khởi tạo; kết quả chỉ mô tả một cấu hình và không suy rộng sang attacker thích ứng. Ba seed cùng đánh giá trên một tập test; độ lệch chuẩn giữa seed không phải khoảng tin cậy theo ảnh và không đo được bất định do chọn tập test. Ở cả ba seed, checkpoint attack chọn theo CA validation tại epoch cuối 20/20, vì vậy có thể chưa hội tụ. Defense cũng chọn checkpoint theo CA validation, không theo ASR; chọn như vậy có thể giữ lại checkpoint có ASR cao. Cần review độc lập artifacts, nhãn, track, ảnh trùng, phân bố lớp và nguồn clean data.
+| Seed | Run ID | Mô hình | CA (%) | ASR (%) |
+| ---: | --- | --- | ---: | ---: |
+| 42 | 20261210T065349.442604Z-seed42 | Clean | 44,06 | 0,70 |
+| 42 | 20261210T065349.442604Z-seed42 | Attack | 47,09 | 92,88 |
+| 42 | 20261210T065349.442604Z-seed42 | Defense | 48,47 | 90,81 |
+| 123 | 20261210T065338.304449Z-seed123 | Clean | 39,72 | 0,19 |
+| 123 | 20261210T065338.304449Z-seed123 | Attack | 48,13 | 91,44 |
+| 123 | 20261210T065338.304449Z-seed123 | Defense | 50,05 | 93,73 |
+| 2026 | 20261210T065345.186146Z-seed2026 | Clean | 52,50 | 0,22 |
+| 2026 | 20261210T065345.186146Z-seed2026 | Attack | 48,99 | 96,09 |
+| 2026 | 20261210T065345.186146Z-seed2026 | Defense | 48,02 | 89,81 |
+
+| Mô hình | CA trung bình ± SD mẫu (%) | ASR trung bình ± SD mẫu (%) |
+| --- | ---: | ---: |
+| Clean | 45,43 ± 6,50 | 0,37 ± 0,29 |
+| Attack | 48,07 ± 0,95 | 93,47 ± 2,38 |
+| Defense | 48,85 ± 1,06 | 91,45 ± 2,04 |
+
+![CA và ASR 4×4 trên GTSRB](ca-asr-4x4.svg)
+
+*Hình 4.1. CA và ASR trung bình qua ba seed; nguồn `reports/ba44-4x4-metrics.csv`, tái tạo bằng `python -m scripts.plot_metrics reports/ba44-4x4-metrics.csv reports/ca-asr-4x4.svg`. Các run ID và checkpoint có trong bảng; độ lệch chuẩn mẫu thể hiện phía trên.*
+
+ASR của attack trung bình 93,47%, trong khi đối chứng clean là 0,37%. Sau fine-tuning, ASR trung bình là 91,45%, giảm 2,02 điểm phần trăm so với attack. Theo seed 42, 123 và 2026, ASR defense trừ attack lần lượt khoảng −2,07, +2,29 và −6,28 điểm phần trăm; seed 123 tăng sau defense. Do đó không có bằng chứng backdoor đã được loại bỏ trong cấu hình này. CA defense trung bình cao hơn attack 0,77 điểm phần trăm theo các số chưa làm tròn; đây là so sánh mô tả, không khẳng định quan hệ nhân quả tổng quát.
+
+CA clean ở mức thấp và biến động 39,72–52,50%. Chỉ có ba seed; mỗi seed thay đổi cả phân chia và khởi tạo, dùng cùng test, nên SD không phải khoảng tin cậy trên ảnh. Một kiến trúc, target, patch và poison rate không đại diện mọi backdoor. Defense dựa trên giả định tập sạch đáng tin cậy; chọn checkpoint theo CA validation không đảm bảo ASR thấp. Dữ liệu có thể mất cân bằng lớp. Audit riêng không tìm thấy RGB trùng hoàn toàn giữa các tập, nhưng chưa loại trừ ảnh gần giống hay kiểm chứng độc lập nhãn gốc. Chênh lệch với paper [1] hoặc [2] không thể diễn giải như tái lập trực tiếp do khác dataset, mô hình và protocol. Kết quả thăm dò patch 3×3 được giữ riêng tại [báo cáo cũ](results-2026-12-09.md).
 
 ## Chương 5. Kết luận và hướng phát triển
 
-Trong ba run, trigger đạt ASR cao và clean fine-tuning không loại bỏ được backdoor; CA baseline còn thấp. Đây là kết quả sơ bộ của cấu hình 3×3 lịch sử; cần đối chiếu kết quả 4×4 và review artifacts cùng các giả định trước khi chốt. Các hướng mở rộng gồm nhiều target, kích thước/vị trí trigger, poison rate, kiến trúc và dataset; những phần này nằm ngoài protocol tối thiểu hiện tại.
+Với cấu hình và ba seed đã đo, tấn công đạt ASR cao và clean fine-tuning không loại bỏ backdoor; CA clean thấp giới hạn khả năng áp dụng. Các kết quả cần được nhóm review chéo trước khi chốt. Có thể tiếp tục khảo sát nhiều seed, target, patch và kiến trúc, rồi mở rộng Tiny ImageNet nếu đủ tài nguyên. Mọi thay đổi phải được chọn trên train/validation và đánh giá độc lập; early stopping theo patience chưa được thực thi trong các run này.
 
 ## Tài liệu tham khảo
 
