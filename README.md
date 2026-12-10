@@ -1,6 +1,6 @@
 # Backdoor Learning Lab
 
-Nghiên cứu trên GTSRB (43 lớp): CNN sạch, BadNets dirty-label all-to-one và clean fine-tuning. Đây là pipeline nghiên cứu; cấu hình là bản đề xuất và chưa có kết quả thực nghiệm được xác nhận.
+Nghiên cứu trên GTSRB (43 lớp): CNN sạch, BadNets dirty-label all-to-one và clean fine-tuning. Ba seed 4×4 đã chạy và có số liệu cần review chéo. Khảo sát nhiều tỷ lệ poisoning (E2/RQ2 trong Wiki) chưa có đủ run và chưa thể kết luận.
 
 ## Thiết lập
 
@@ -48,6 +48,10 @@ Trên Windows PowerShell:
 ```
 
 Các lần sau bỏ `--download`. Dữ liệu tải về `data/`; không commit dữ liệu hay checkpoint. Để lặp lại với seed khác, dùng `--seed 123` (các seed phải được xác định trước). Kết quả nằm tại `outputs/<run_id>/`: cấu hình, split, chỉ số poison, lịch sử, ba checkpoint và `metrics.csv`. Lưu commit, phiên bản, thiết bị và seed trong metadata. Không tải dữ liệu từ nguồn không tin cậy.
+
+## Câu hỏi nghiên cứu và trạng thái
+
+Theo phạm vi Wiki: RQ1 nghiên cứu hành vi clean/trigger (E0/E1), RQ2 khảo sát các mức poisoning (E2), RQ3 đánh giá trước/sau defense (E3). Thực nghiệm 4×4 ba seed mới dùng một tỷ lệ 10%: có bằng chứng cho E0/E1/E3, chưa trả lời RQ2. Xem [protocol E2](docs/poisoning-ratio-e2.md), [kế hoạch](docs/research-plan.md) và [báo cáo](reports/draft.md).
 
 ## Phương pháp
 
