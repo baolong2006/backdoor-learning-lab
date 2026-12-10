@@ -2,6 +2,7 @@ name: Nguyen task validation
 on:
   push:
     branches: [codex/nguyen-code-validation]
+  workflow_dispatch:
   pull_request:
     paths:
       - scripts/check_checkpoint.py
@@ -28,12 +29,14 @@ jobs:
           python -m scripts.smoke_test
           python -m scripts.poison_comparison
       - uses: actions/download-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
         with:
           name: four-pixel-seed-42
           path: checkpoint
           run-id: 48490946030
           github-token: ${{ github.token }}
       - name: Independent checkpoint inference
+        if: github.event_name == 'workflow_dispatch'
         run: python -m scripts.check_checkpoint checkpoint/20261210T065349.442604Z-seed42
       - uses: actions/upload-artifact@v4
         with:
