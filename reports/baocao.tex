@@ -106,6 +106,8 @@
 \setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{tikz}
 \usetikzlibrary{positioning}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\thefigure}{\arabic{figure}}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
@@ -126,8 +128,9 @@
 \maketitle
 
 {
-\setcounter{tocdepth}{1}
+\setcounter{tocdepth}{2}
 \tableofcontents
+\listoffigures
 }
 \mainmatter
 \textbf{Trạng thái:} Báo cáo đang chờ review chéo. Bảng 4×4 được tổng
@@ -436,15 +439,20 @@ Ba seed 42, 123, 2026 được chọn trước; do seed thay đổi cả split v
 tạo, biến thiên phản ánh cả hai nguồn.
 
 \begin{center}
-\begin{tikzpicture}[node distance=7mm, every node/.style={font=\small,align=center}, box/.style={draw,rounded corners,minimum width=38mm,minimum height=8mm}]
-\node[box] (data) {GTSRB train};
-\node[box,below=of data] (split) {Chia theo track};
-\node[box,below left=of split] (train) {Train: clean / attack};
-\node[box,below right=of split] (hold) {Validation / defense};
-\node[box,below=20mm of split] (select) {Chọn checkpoint theo validation};
-\node[box,below=of select] (test) {Test sạch / trigger: CA, ASR};
-\draw[->] (data) -- (split); \draw[->] (split) -- (train); \draw[->] (split) -- (hold);
-\draw[->] (train) -- (select); \draw[->] (hold) -- (select); \draw[->] (select) -- (test);
+\begin{tikzpicture}[every node/.style={font=\small,align=center}, box/.style={draw,rounded corners,minimum width=27mm,minimum height=8mm}]
+\node[box] (data) at (0,0) {GTSRB train};
+\node[box] (split) at (0,-1) {Chia theo track};
+\node[box] (train) at (-4,-2) {Train};
+\node[box] (val) at (0,-2) {Validation};
+\node[box] (defense) at (4,-2) {Defense sạch};
+\node[box] (clean) at (-5,-3.3) {CNN sạch};
+\node[box] (attack) at (-2,-3.3) {CNN backdoor};
+\node[box] (fine) at (3,-4.5) {Fine-tuning};
+\node[box] (select) at (0,-5.8) {Chọn checkpoint};
+\node[box] (test) at (0,-7) {Test sạch / trigger: CA, ASR};
+\draw[->] (data) -- (split); \draw[->] (split) -- (train); \draw[->] (split) -- (val); \draw[->] (split) -- (defense);
+\draw[->] (train) -- (clean); \draw[->] (train) -- (attack); \draw[->] (attack) -- (fine); \draw[->] (defense) -- (fine);
+\draw[->] (val) -- (select); \draw[->] (clean) -- (select); \draw[->] (attack) -- (select); \draw[->] (fine) -- (select); \draw[->] (select) -- (test);
 \end{tikzpicture}
 \end{center}
 
@@ -558,7 +566,7 @@ Defense & 48,85 ± 1,06 & 91,45 ± 2,04 \\
 \caption{CA và ASR 4×4 trên GTSRB}
 \end{figure}
 
-\emph{Hình 4.1. CA và ASR trung bình qua ba seed; nguồn
+\emph{CA và ASR trung bình qua ba seed; nguồn
 \texttt{reports/ba44-4x4-metrics.csv}, tái tạo bằng
 \texttt{python\ -m\ scripts.plot\_metrics\ reports/ba44-4x4-metrics.csv\ reports/ca-asr-4x4.svg}.
 Các run ID và checkpoint có trong bảng; độ lệch chuẩn mẫu thể hiện phía
@@ -610,9 +618,9 @@ ASR defense (\%)
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-42 & 47,09 & 48,47 & +1,38 & 92,88 & 90,81 & −2,07 \\
+42 & 47,09 & 48,47 & +1,38 & 92,88 & 90,81 & -2,07 \\
 123 & 48,13 & 50,05 & +1,92 & 91,44 & 93,73 & +2,29 \\
-2026 & 48,99 & 48,02 & −0,97 & 96,09 & 89,81 & −6,28 \\
+2026 & 48,99 & 48,02 & -0,97 & 96,09 & 89,81 & -6,28 \\
 \end{longtable}
 
 Chênh lệch được tính từ giá trị gốc trước khi làm tròn; số âm ở Δ ASR
@@ -627,7 +635,7 @@ cứu}\label{phuxe2n-tuxedch-theo-cuxe2u-hux1ecfi-nghiuxean-cux1ee9u}
 ASR của attack trung bình 93,47\%, trong khi đối chứng clean là 0,37\%.
 Sau fine-tuning, ASR trung bình là 91,45\%, giảm 2,02 điểm phần trăm so
 với attack. Theo seed 42, 123 và 2026, ASR defense trừ attack lần lượt
-khoảng −2,07, +2,29 và −6,28 điểm phần trăm; seed 123 tăng sau defense.
+khoảng -2,07, +2,29 và -6,28 điểm phần trăm; seed 123 tăng sau defense.
 Do đó không có bằng chứng backdoor đã được loại bỏ trong cấu hình này.
 CA defense trung bình cao hơn attack 0,77 điểm phần trăm theo các số
 chưa làm tròn; đây là so sánh mô tả, không khẳng định quan hệ nhân quả
@@ -750,31 +758,31 @@ Những mục này là đề xuất cho công việc tiếp theo, chưa phải k
 
 {[}1{]} T. Gu, B. Dolan-Gavitt, S. Garg, \emph{BadNets: Identifying
 Vulnerabilities in the Machine Learning Model Supply Chain},
-arXiv:1708.06733, 2017. https://arxiv.org/abs/1708.06733
+arXiv:1708.06733, 2017. \url{https://arxiv.org/abs/1708.06733}
 
 {[}2{]} K. Liu, B. Dolan-Gavitt, S. Garg, \emph{Fine-Pruning: Defending
 Against Backdooring Attacks on Deep Neural Networks}, 2018.
-https://arxiv.org/abs/1805.12185
+\url{https://arxiv.org/abs/1805.12185}
 
 {[}3{]} J. Stallkamp, M. Schlipsing, J. Salmen, C. Igel, \emph{The
 German Traffic Sign Recognition Benchmark: A Multi-Class Classification
 Competition}, IJCNN 2011.
-https://www.ini.rub.de/upload/file/1470692848\_f03494010c16c36bab9e/StallkampEtAl\_GTSRB\_IJCNN2011.pdf
+\url{https://www.ini.rub.de/upload/file/1470692848_f03494010c16c36bab9e/StallkampEtAl_GTSRB_IJCNN2011.pdf}
 
 {[}4{]} B. Wang, Y. Yao, S. Shan, H. Li, B. Viswanath, H. Zheng, B. Y.
 Zhao, \emph{Neural Cleanse: Identifying and Mitigating Backdoor Attacks
 in Neural Networks}, IEEE Symposium on Security and Privacy, 2019.
-https://doi.org/10.1109/SP.2019.00031
+\url{https://doi.org/10.1109/SP.2019.00031}
 
 {[}5{]} B. Wu, H. Chen, M. Zhang, Z. Zhu, S. Wei, D. Yuan, C. Shen,
 \emph{BackdoorBench: A Comprehensive Benchmark of Backdoor Learning},
 NeurIPS Datasets and Benchmarks, 2022.
-https://doi.org/10.52202/068431-0766
+\url{https://doi.org/10.52202/068431-0766}
 
 {[}6{]} A. Vassilev, A. Oprea, A. Fordyce, H. Anderson, X. Davies, M.
 Hamin, \emph{Adversarial Machine Learning: A Taxonomy and Terminology of
 Attacks and Mitigations}, NIST AI 100-2e2025, 2025.
-https://doi.org/10.6028/NIST.AI.100-2e2025
+\url{https://doi.org/10.6028/NIST.AI.100-2e2025}
 
 \backmatter
 \end{document}
