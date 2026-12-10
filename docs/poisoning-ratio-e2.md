@@ -4,7 +4,7 @@
 
 ## Câu hỏi và tiền đăng ký
 
-RQ2: tỷ lệ ảnh train được chọn để poisoning ảnh hưởng thế nào đến CA và ASR, trong điều kiện thí nghiệm đã chọn? Trước khi chạy, nhóm ghi vào kế hoạch có phiên bản: ít nhất hai mức tỷ lệ hợp lệ, danh sách seed, cấu hình gốc, commit, ngân sách epoch, quy tắc chọn checkpoint, dữ liệu và điều kiện dừng. Các mức hiện **chưa được chốt**; không mặc định chúng là kết quả hoặc quyết định chính thức. Không chọn mức hay siêu tham số dựa trên test rồi tuyên bố đánh giá độc lập trên chính test đó.
+RQ2: tỷ lệ ảnh train được chọn để poisoning ảnh hưởng thế nào đến CA và ASR, trong điều kiện thí nghiệm đã chọn? Trước khi chạy, nhóm ghi vào kế hoạch có phiên bản: ít nhất hai mức tỷ lệ hợp lệ, danh sách seed, cấu hình gốc, commit, ngân sách epoch, quy tắc chọn checkpoint, dữ liệu và điều kiện dừng. Lượt chạy thăm dò sử dụng các mức 1%, 5%, 10% và seed 42, 123, 2026 được ghi trước trong [thiết kế E2](../configs/e2-preregistration.md); đây là lựa chọn vận hành, không mặc định là quyết định chính thức của nhóm hay kết quả đã đo. Không chọn mức hay siêu tham số dựa trên test rồi tuyên bố đánh giá độc lập trên chính test đó.
 
 ## Biến và điều kiện so sánh
 
@@ -15,7 +15,7 @@ RQ2: tỷ lệ ảnh train được chọn để poisoning ảnh hưởng thế 
 
 ## Chạy với cấu hình đã được nhóm chốt
 
-Tạo bản sao JSON của `configs/default.json` cho mỗi mức trong thư mục làm việc (không ghi đè baseline). Chỉ thay `poison_fraction`; lưu file cấu hình, các mức và quyết định trước khi train. Ví dụ lệnh sau là mẫu với đường dẫn do nhóm chuẩn bị, **không phải kết quả đã chạy**:
+Workflow [E2](../.github/workflows/e2-ratio-experiment.yml) tạo bản sao JSON từ `configs/default.json` cho từng mức và chỉ thay `poison_fraction`; thiết kế và seed được ghi trước trong [E2 preregistration](../configs/e2-preregistration.md). Nếu tự chạy, tạo bản sao cấu hình trong thư mục làm việc, không ghi đè baseline. Ví dụ lệnh sau là mẫu với đường dẫn do nhóm chuẩn bị, **không phải kết quả đã chạy**:
 
 ```bash
 python -m src.experiment --config path/to/approved-ratio.json --download --seed 42
