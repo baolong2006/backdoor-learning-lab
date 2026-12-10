@@ -199,7 +199,7 @@ CA clean ở mức thấp và biến động 39,72–52,50%. Chỉ có ba seed; 
 
 ### 4.5. RQ2 — Ảnh hưởng của tỷ lệ poisoning
 
-**Chưa có kết quả E2:** ba run 4×4 trong báo cáo đều dùng tỷ lệ 10%; ba seed không phải ba mức tỷ lệ. Không có cơ sở kết luận ảnh hưởng hay xu hướng của tỷ lệ poisoning. Các run 3×3 cũ cũng không phải đối chứng cho E2 vì thay đổi kích thước patch. Protocol và điều kiện tổng hợp được trình bày tại [kế hoạch E2](../docs/poisoning-ratio-e2.md); các mức cụ thể cần được nhóm chốt trước khi chạy.
+**Chưa có kết quả E2:** ba run 4×4 trong báo cáo đều dùng tỷ lệ 10%; ba seed không phải ba mức tỷ lệ. Không có cơ sở kết luận ảnh hưởng hay xu hướng của tỷ lệ poisoning. Các run 3×3 cũ cũng không phải đối chứng cho E2 vì thay đổi kích thước patch. Protocol và điều kiện tổng hợp được trình bày tại [kế hoạch E2](../docs/poisoning-ratio-e2.md). Các mức 1%, 5%, 10% được ghi trước cho một lượt chạy thăm dò; chưa có kết quả trong bảng này và cần review của nhóm.
 
 ### 4.6. Những kết luận không thể rút ra
 
