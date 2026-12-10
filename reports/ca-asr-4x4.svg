@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380">
+<rect width="720" height="380" fill="white"/>
+<text x="30" y="34" font-family="sans-serif" font-size="20">GTSRB: CA and ASR mean (3 seeds)</text>
+<text x="30" y="59" font-family="sans-serif" font-size="13">Percent; baseline 0, scale 0–100</text>
+<text x="28" y="120" font-family="sans-serif" font-size="15">Clean</text>
+<rect x="130" y="102" width="181.72" height="22" fill="#2563eb"/>
+<text x="321.72" y="118" font-family="sans-serif" font-size="13">45.43%</text>
+<rect x="130" y="129" width="1.49" height="22" fill="#ea580c"/>
+<text x="141.49" y="145" font-family="sans-serif" font-size="13">0.37%</text>
+<text x="28" y="202" font-family="sans-serif" font-size="15">Attack</text>
+<rect x="130" y="184" width="192.29" height="22" fill="#2563eb"/>
+<text x="332.29" y="200" font-family="sans-serif" font-size="13">48.07%</text>
+<rect x="130" y="211" width="373.88" height="22" fill="#ea580c"/>
+<text x="513.88" y="227" font-family="sans-serif" font-size="13">93.47%</text>
+<text x="28" y="284" font-family="sans-serif" font-size="15">Defense</text>
+<rect x="130" y="266" width="195.39" height="22" fill="#2563eb"/>
+<text x="335.39" y="282" font-family="sans-serif" font-size="13">48.85%</text>
+<rect x="130" y="293" width="365.80" height="22" fill="#ea580c"/>
+<text x="505.80" y="309" font-family="sans-serif" font-size="13">91.45%</text>
+<text x="130" y="355" fill="#2563eb" font-family="sans-serif" font-size="14">CA</text>
+<text x="215" y="355" fill="#ea580c" font-family="sans-serif" font-size="14">ASR</text></svg>
