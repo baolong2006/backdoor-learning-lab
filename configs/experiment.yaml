@@ -1,0 +1,17 @@
+# Protocol descriptor for BA-32; executable parameters live in default.json.
+# This descriptive file is not read by src.experiment.
+executable_config: configs/default.json
+threat_model: dirty-label all-to-one
+target_class: 0
+poison_fraction_of_train: 0.10
+selection: seeded non-target training images without replacement
+trigger:
+  color_rgb: [255, 255, 255]
+  size_pixels: [4, 4]
+  location: bottom-right
+preprocessing:
+  - resize to 32x32 RGB
+  - convert to tensor in range [0, 1]
+  - apply trigger
+  - no normalization
+illustration: docs/trigger-4x4.svg
