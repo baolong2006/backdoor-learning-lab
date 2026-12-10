@@ -1,10 +1,10 @@
 # E2 — Khảo sát tỷ lệ poisoning (RQ2)
 
-**Trạng thái:** Chưa có đủ run để trả lời RQ2. Run [48490946030](https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48490946030) gồm ba seed nhưng chỉ một mức 10% và không tạo đường xu hướng theo tỷ lệ.
+**Trạng thái:** [Chín run E2 mới](../reports/results-e2-ratio.md) ở ba mức và ba seed đã hoàn thành, kết quả thăm dò chờ review. Run [48490946030](https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48490946030) cũ chỉ dùng 10% và được giữ riêng.
 
 ## Câu hỏi và tiền đăng ký
 
-RQ2: tỷ lệ ảnh train được chọn để poisoning ảnh hưởng thế nào đến CA và ASR, trong điều kiện thí nghiệm đã chọn? Trước khi chạy, nhóm ghi vào kế hoạch có phiên bản: ít nhất hai mức tỷ lệ hợp lệ, danh sách seed, cấu hình gốc, commit, ngân sách epoch, quy tắc chọn checkpoint, dữ liệu và điều kiện dừng. Lượt chạy thăm dò sử dụng các mức 1%, 5%, 10% và seed 42, 123, 2026 được ghi trước trong [thiết kế E2](../configs/e2-preregistration.md); đây là lựa chọn vận hành, không mặc định là quyết định chính thức của nhóm hay kết quả đã đo. Không chọn mức hay siêu tham số dựa trên test rồi tuyên bố đánh giá độc lập trên chính test đó.
+RQ2: tỷ lệ ảnh train được chọn để poisoning ảnh hưởng thế nào đến CA và ASR, trong điều kiện thí nghiệm đã chọn? Trước khi chạy, nhóm ghi vào kế hoạch có phiên bản: ít nhất hai mức tỷ lệ hợp lệ, danh sách seed, cấu hình gốc, commit, ngân sách epoch, quy tắc chọn checkpoint, dữ liệu và điều kiện dừng. Lượt chạy thăm dò sử dụng các mức 1%, 5%, 10% và seed 42, 123, 2026 được ghi trước trong [thiết kế E2](../configs/e2-preregistration.md); đây là lựa chọn vận hành, không mặc định là quyết định chính thức của nhóm; [kết quả thăm dò](../reports/results-e2-ratio.md) đã đo cần review. Không chọn mức hay siêu tham số dựa trên test rồi tuyên bố đánh giá độc lập trên chính test đó.
 
 ## Biến và điều kiện so sánh
 
