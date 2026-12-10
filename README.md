@@ -1,6 +1,6 @@
 # Backdoor Learning Lab
 
-Nghiên cứu trên GTSRB (43 lớp): CNN sạch, BadNets dirty-label all-to-one và clean fine-tuning. Ba seed 4×4 đã chạy và có số liệu cần review chéo. Khảo sát nhiều tỷ lệ poisoning (E2/RQ2 trong Wiki) chưa có đủ run và chưa thể kết luận.
+Nghiên cứu trên GTSRB (43 lớp): CNN sạch, BadNets dirty-label all-to-one và clean fine-tuning. Ba seed 4×4 đã chạy và có số liệu cần review chéo. E2/RQ2 đã có chín run thăm dò ở ba tỷ lệ; kết quả cần review chéo và không phải đánh giá độc lập.
 
 ## Thiết lập
 
@@ -51,7 +51,7 @@ Các lần sau bỏ `--download`. Dữ liệu tải về `data/`; không commit 
 
 ## Câu hỏi nghiên cứu và trạng thái
 
-Theo phạm vi Wiki: RQ1 nghiên cứu hành vi clean/trigger (E0/E1), RQ2 khảo sát các mức poisoning (E2), RQ3 đánh giá trước/sau defense (E3). Thực nghiệm 4×4 ba seed mới dùng một tỷ lệ 10%: có bằng chứng cho E0/E1/E3, chưa trả lời RQ2. Xem [protocol E2](docs/poisoning-ratio-e2.md), [kế hoạch](docs/research-plan.md), [đối chiếu Wiki](docs/wiki-alignment.md) và [báo cáo](reports/draft.md).
+Theo phạm vi Wiki: RQ1 nghiên cứu hành vi clean/trigger (E0/E1), RQ2 khảo sát các mức poisoning (E2), RQ3 đánh giá trước/sau defense (E3). Thí nghiệm 4×4 cũ dùng 10%; [E2 mới](reports/results-e2-ratio.md) khảo sát 1%, 5%, 10% và ba seed, đang chờ review. Xem [protocol E2](docs/poisoning-ratio-e2.md), [kế hoạch](docs/research-plan.md), [đối chiếu Wiki](docs/wiki-alignment.md) và [báo cáo](reports/draft.md).
 
 ## Phương pháp
 
