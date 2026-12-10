@@ -20,9 +20,9 @@ Trong bối cảnh phân loại biển báo, sự khác biệt giữa sai số t
 
 ### 1.2. Mục tiêu, câu hỏi và phạm vi
 
-Mục tiêu là xây dựng một thí nghiệm có thể tái lập trên GTSRB, so sánh một CNN sạch, một CNN bị poisoning theo BadNets và checkpoint của mô hình đó sau clean fine-tuning. Theo Wiki, nghiên cứu đặt ba câu hỏi: RQ1 — backdoor ảnh hưởng dự đoán sạch và có trigger như thế nào? RQ2 — tỷ lệ poisoning ảnh hưởng CA/ASR ra sao? RQ3 — fine-tuning thay đổi CA/ASR như thế nào? Run hiện tại chỉ dùng tỷ lệ 10%, nên chưa trả lời được RQ2. Phạm vi gồm một kiến trúc, một vị trí patch, một lớp mục tiêu và một tỷ lệ poisoning; do đó không đại diện mọi loại backdoor. Kết quả chính dưới đây dùng patch 4×4 theo BA-9 và BA-32; run 3×3 trước đó là kết quả thăm dò riêng.
+Mục tiêu là xây dựng một thí nghiệm có thể tái lập trên GTSRB, so sánh một CNN sạch, một CNN bị poisoning theo BadNets và checkpoint của mô hình đó sau clean fine-tuning. Theo Wiki, nghiên cứu đặt ba câu hỏi: RQ1 — backdoor ảnh hưởng dự đoán sạch và có trigger như thế nào? RQ2 — tỷ lệ poisoning ảnh hưởng CA/ASR ra sao? RQ3 — fine-tuning thay đổi CA/ASR như thế nào? Run lịch sử dùng tỷ lệ 10%; thí nghiệm E2 mới khảo sát ba tỷ lệ và chờ review. Phạm vi gồm một kiến trúc, một vị trí patch, một lớp mục tiêu và các tỷ lệ được khảo sát; do đó không đại diện mọi loại backdoor. Kết quả chính dưới đây dùng patch 4×4 theo BA-9 và BA-32; run 3×3 trước đó là kết quả thăm dò riêng.
 
-RQ1 so sánh hành vi clean và attack trên ảnh sạch và có trigger, với baseline sạch làm đối chứng. RQ2 cần thay đổi tỷ lệ poisoning trong các điều kiện được kiểm soát; một mức 10% chưa cho biết xu hướng. RQ3 so sánh attack và defense theo cùng seed và cùng tập test, đồng thời xem xét từng seed thay vì chỉ nhìn một giá trị trung bình. Baseline sạch yếu giới hạn tính hữu dụng thực tế của mọi kết luận.
+RQ1 so sánh hành vi clean và attack trên ảnh sạch và có trigger, với baseline sạch làm đối chứng. RQ2 khảo sát thay đổi tỷ lệ poisoning trong các điều kiện được kiểm soát; E2 thăm dò ba mức và chờ review. RQ3 so sánh attack và defense theo cùng seed và cùng tập test, đồng thời xem xét từng seed thay vì chỉ nhìn một giá trị trung bình. Baseline sạch yếu giới hạn tính hữu dụng thực tế của mọi kết luận.
 
 Giới hạn thực nghiệm là phân loại ảnh tĩnh đã resize, một target cố định, một patch và một CNN nhỏ. Thí nghiệm không đo tác động trên xe thật, không chứng minh an toàn vận hành và không kiểm tra năng lực chống mọi trigger, mọi tỷ lệ poisoning hay attacker biết trước chính xác defense. Tên lớp mục tiêu là chỉ số 0 trong GTSRB; các kết luận không phụ thuộc việc diễn giải tên biển báo khi chỉ xét chỉ số lớp.
 
@@ -201,7 +201,15 @@ CA clean ở mức thấp và biến động 39,72–52,50%. Chỉ có ba seed; 
 
 ### 4.5. RQ2 — Ảnh hưởng của tỷ lệ poisoning
 
-**Chưa có kết quả E2:** ba run 4×4 trong báo cáo đều dùng tỷ lệ 10%; ba seed không phải ba mức tỷ lệ. Không có cơ sở kết luận ảnh hưởng hay xu hướng của tỷ lệ poisoning. Các run 3×3 cũ cũng không phải đối chứng cho E2 vì thay đổi kích thước patch. Protocol và điều kiện tổng hợp được trình bày tại [kế hoạch E2](../docs/poisoning-ratio-e2.md). Các mức 1%, 5%, 10% được ghi trước cho một lượt chạy thăm dò; chưa có kết quả trong bảng này và cần review của nhóm.
+Run E2 mới dùng cùng commit và ba seed tại các mức 1%, 5%, 10%; không trộn với run 4×4 10% lịch sử hoặc run 3×3. CA và ASR trung bình (± SD mẫu, đơn vị %) như sau:
+
+| Tỷ lệ | CA attack | ASR attack | CA defense | ASR defense |
+| ---: | ---: | ---: | ---: | ---: |
+| 1% | 43,75 ± 4,53 | 26,21 ± 29,17 | 44,02 ± 5,84 | 21,29 ± 23,86 |
+| 5% | 46,25 ± 3,50 | 87,20 ± 2,99 | 46,76 ± 2,37 | 85,44 ± 2,08 |
+| 10% | 47,19 ± 1,56 | 93,17 ± 2,88 | 47,50 ± 0,45 | 90,41 ± 1,36 |
+
+Trong ba mức đã thử, ASR attack trung bình tăng theo tỷ lệ; riêng mức 1% biến thiên lớn giữa các seed (6,73–59,74%). Các con số là quan sát thăm dò, không chứng minh quan hệ tổng quát. Kết quả clean có khác biệt ở một số run cùng seed/split, chưa xác định nguyên nhân; tập test đã dùng trong nghiên cứu trước nên đây không phải đánh giá cuối độc lập. Xem [bảng từng run, artifacts và giới hạn](results-e2-ratio.md); cần review chéo trước nghiệm thu.
 
 ### 4.6. Những kết luận không thể rút ra
 
@@ -214,7 +222,7 @@ Thứ tư, validation được dùng để chọn checkpoint theo CA, không dù
 ### 5.1. Kết luận theo câu hỏi nghiên cứu
 
 
-RQ1 và RQ3: với cấu hình và ba seed đã đo, tấn công đạt ASR cao và clean fine-tuning không loại bỏ backdoor; CA clean thấp giới hạn khả năng áp dụng. RQ2 chưa được trả lời vì mới có một mức poisoning 10%. Cụ thể, CA clean trung bình 45,43%; poisoning đưa ASR trung bình lên 93,47%; fine-tuning làm ASR trung bình còn 91,45%, trong đó seed 123 tăng. Các quan sát này chỉ áp dụng cho thiết lập được mô tả. Các kết quả cần được nhóm review chéo trước khi chốt.
+RQ1 và RQ3: với cấu hình và ba seed đã đo, tấn công đạt ASR cao và clean fine-tuning không loại bỏ backdoor; CA clean thấp giới hạn khả năng áp dụng. RQ2: trong E2 thăm dò, ASR attack trung bình tăng từ 26,21% lên 87,20% và 93,17% tại 1%, 5% và 10%; ba seed và test đã dùng trước giới hạn kết luận. Cụ thể, CA clean trung bình 45,43%; poisoning đưa ASR trung bình lên 93,47%; fine-tuning làm ASR trung bình còn 91,45%, trong đó seed 123 tăng. Các quan sát này chỉ áp dụng cho thiết lập được mô tả. Các kết quả cần được nhóm review chéo trước khi chốt.
 
 ### 5.2. Hướng phát triển
 Có thể tiếp tục khảo sát nhiều seed, target, patch và kiến trúc, rồi mở rộng Tiny ImageNet nếu đủ tài nguyên. Mọi thay đổi phải được chọn trên train/validation và đánh giá độc lập; early stopping theo patience chưa được thực thi trong các run này.
