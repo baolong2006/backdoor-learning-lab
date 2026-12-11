@@ -3,7 +3,12 @@ on:
   push:
     branches: [codex/ba39-metric-tests]
   pull_request:
-    paths: [tests/test_experiment.py, src/experiment.py]
+    paths:
+      - tests/test_experiment.py
+      - tests/test_extract_metrics.py
+      - src/experiment.py
+      - scripts/extract_metrics.py
+      - .github/workflows/ba39-tests.yml
 permissions:
   contents: read
 jobs:
