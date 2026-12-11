@@ -49,7 +49,6 @@ class FineTuningPipelineTests(unittest.TestCase):
         self.addCleanup(torch.set_num_threads, previous_threads)
         training = False
         calls = []
-        evaluations, evaluation_loaders = [], {}
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             datasets = {name: SyntheticGTSRB(root, name, lambda: training) for name in ('train', 'test')}
@@ -61,6 +60,7 @@ class FineTuningPipelineTests(unittest.TestCase):
             config_path = root / 'config.json'
             config_path.write_text(json.dumps(config), encoding='utf8')
             output = root / 'outputs'
+            evaluations, evaluation_loaders = [], {}
 
             def train_and_check(model, loader, validation, cfg, device, epochs, lr, patience=None):
                 nonlocal training
