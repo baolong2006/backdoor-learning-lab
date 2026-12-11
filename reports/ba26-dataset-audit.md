@@ -54,4 +54,6 @@ Train gốc có tối thiểu 150 và tối đa 1.500 ảnh mỗi lớp trong ma
 
 Đã tính lại SHA-256 của chuỗi JSON danh sách path/label theo quy tắc trong code và đối chiếu thành công: train `4a41e0373ceeb4ac2a0d6964377a1a7b9c6e1e1998cde09288a650f01c8aedbd`, test `79e973c34dd394fab239e9c0271dd098b26a8fe37ee41b629b27e9c21af44a80`. Hash này không băm nội dung ảnh. Ví dụ mục đầu tiên của manifest train: `00000/00000_00000.ppm`, nhãn `0`; đây là metadata, không phải ảnh đã kiểm tra trực tiếp.
 
-**Còn thiếu:** kiểm tra trực tiếp ảnh mẫu, nguồn và giấy phép/tải dữ liệu với thành viên khác; review phân bố và provenance. Không đánh dấu Done chỉ từ thống kê manifest.
+**Bằng chứng bổ sung đã có:** [PR #27](https://github.com/thiendinh-org/backdoor-learning-lab/pull/27) và [audit 48586049953](https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48586049953) đã chạy trên dữ liệu thật, ghi [JSON batch/phân bố/split](gtsrb-dataset-audit.json) và [năm ảnh mẫu](gtsrb-samples.png). Phần này bổ sung kiểm tra trực tiếp loader/ảnh sau thống kê manifest, không phải kết quả được tạo ở thời điểm báo cáo manifest ban đầu.
+
+**Còn chờ review:** nguồn, điều kiện sử dụng ảnh, nhãn mẫu, phân bố và provenance với thành viên khác. Không cần tạo lại script thống kê/ảnh mẫu và không đánh dấu Done chỉ từ việc có artifact.
