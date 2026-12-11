@@ -35,7 +35,8 @@ def main():
         raise ValueError('unexpected report title')
     text = text[len(title):]
     for figure in ('ca-asr-4x4', 'cnn-architecture', 'poisoning-schematic', 'e2-ratio',
-                   'gtsrb-class-distribution', 'e2-asr-by-seed'):
+                   'gtsrb-class-distribution', 'e2-asr-by-seed', 'gtsrb-split-42',
+                   'training-validation-4x4', 'training-loss-4x4', 'defense-validation-4x4'):
         text = text.replace(f']({figure}.svg)', f']({figure}.pdf)')
     text = text.replace('−', '-')
     text = text.replace('*Hình 4.1. CA và ASR trung bình', '*CA và ASR trung bình')
@@ -46,6 +47,7 @@ def main():
         source, header = Path(tmp) / 'report.md', Path(tmp) / 'header.tex'
         source.write_text(text, encoding='utf8')
         header.write_text('\\usepackage{tikz}\n\\usetikzlibrary{positioning}\n'
+                          '\\usepackage{float}\n\\floatplacement{figure}{H}\n'
                           '\\renewcommand{\\figurename}{Hình}\n'
                           '\\renewcommand{\\thefigure}{\\arabic{figure}}\n', encoding='utf8')
         subprocess.run([
