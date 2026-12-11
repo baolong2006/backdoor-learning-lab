@@ -83,3 +83,5 @@ Các frame cùng class/track được chia cùng tập. Tập train chính thứ
 
 Các kết quả trước đây trong `reports/results-2026-12-09.md` sử dụng patch 3×3, không áp dụng cho cấu hình 4×4 mới. Mỗi run mới ghi `dataset-manifests.json`; mã kiểm tra chỉ số, track và nhãn mẫu poison trước khi huấn luyện.
 
+[Kiểm chứng BA-43](reports/ba43-validation.md) tái sử dụng CSV 4×4 trước/sau defense, bổ sung hash checkpoint và kiểm tra mẫu số theo manifest test. Khi trích ZIP artifact hiện đại, dùng `python -m scripts.extract_metrics <seed42.zip> <seed123.zip> <seed2026.zip> --verify-checkpoints --output outputs/verified-4x4-metrics.csv` trong venv đã kích hoạt. Đây là xác minh số liệu đã đo; không chạy lại huấn luyện hoặc đánh giá ảnh. Lệnh lịch sử không có cờ xác minh vẫn được hỗ trợ.
+
